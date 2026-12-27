@@ -1,27 +1,36 @@
 /* ==========================================================================
-   Kandidat 1 — Konsep Nomor 2: Modern Swiss Engineering Editorial
+   Kandidat 2 — Konsep Nomor 4: Executive Corporate Warm Contrast
    CV. Tri Hasta Tunggalindo (MEP, Instalatir Listrik, Genset & Automation)
    ========================================================================== */
 
 :root {
-  /* Palet Swiss Editorial — Warm Alabaster, Deep Slate & Aksen THT */
-  --canvas: #F7F6F2;
-  --canvas-alt: #EFECE5;
+  /* Palet Executive Corporate Warm Contrast */
+  --exec-dark: #111622;
+  --exec-dark-2: #171E2E;
+  --exec-card: #1C2538;
+  --exec-border: rgba(255, 255, 255, 0.11);
+
+  --warm-sand: #F3EFE7;
+  --warm-ivory: #FAF8F4;
   --surface: #FFFFFF;
-  --ink-900: #141C2B;
-  --ink-700: #2C3748;
-  --ink-600: #525E70;
-  --ink-500: #6E7A8A;
 
-  /* Garis Arsitektural Tipis & Tegas */
-  --rule: #DDD8CE;
-  --rule-strong: #141C2B;
+  --ink-900: #141B29;
+  --ink-700: #2C3648;
+  --ink-600: #4F5B6E;
+  --ink-500: #6B778A;
 
-  /* Aksen Resmi CV. Tri Hasta Tunggalindo */
+  --ink-light: #F8FAFC;
+  --ink-light-muted: #CBD5E1;
+  --ink-light-dim: #94A3B8;
+
+  /* Garis & Aksen Resmi */
+  --rule: #DFD9CC;
+  --rule-strong: #141B29;
+
   --brand-red: #E03119;
   --brand-red-hover: #C22712;
-  --brand-blue: #1565F5;
-  --brand-navy: #141C2B;
+  --brand-brass: #C89B54;
+  --brand-blue: #1D64F2;
   --brand-wa: #25D366;
   --brand-wa-hover: #1EBE5D;
 
@@ -30,18 +39,19 @@
   --warn-bg: #FEF3C7;
   --warn-border: #F59E0B;
 
-  /* Bentuk Tajam Editorial */
-  --radius-md: 4px;
-  --radius-sm: 3px;
-  --shadow-soft: 0 12px 32px -16px rgba(20, 28, 43, 0.16);
-  --shadow-hover: 0 18px 40px -18px rgba(20, 28, 43, 0.24);
+  /* Bentuk & Bayangan Korporat Tegas */
+  --radius-lg: 10px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+  --shadow-card: 0 12px 30px -16px rgba(17, 22, 34, 0.16);
+  --shadow-hover: 0 22px 44px -18px rgba(17, 22, 34, 0.26);
 
   /* Tipografi */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout & Gutter Responsif Semua Layar */
-  --container-max: 1260px;
+  --container-max: 1240px;
   --gutter: clamp(16px, 4.5vw, 56px);
   --navbar-height: 76px;
 }
@@ -55,16 +65,16 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  background: var(--canvas);
+  background: var(--exec-dark);
 }
 
 body {
   margin: 0;
   padding-top: var(--navbar-height);
   font-family: var(--font-sans);
-  background: var(--canvas);
+  background: var(--warm-sand);
   color: var(--ink-900);
-  line-height: 1.62;
+  line-height: 1.64;
   overflow-x: clip;
   min-height: 100vh;
   display: flex;
@@ -72,7 +82,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: calc(var(--navbar-height) + 12px);
+  scroll-margin-top: calc(var(--navbar-height) + 10px);
 }
 
 img, svg {
@@ -92,8 +102,24 @@ a {
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  padding: 10px 16px;
+  background: var(--brand-red);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
 /* ==========================================================================
-   Navbar Sticky Swiss Editorial (Tanpa Tombol Hubungi Kami Dobel)
+   Navbar Sticky Executive Dark (Tanpa Tombol Hubungi Kami Dobel)
    ========================================================================== */
 .navbar {
   position: fixed;
@@ -101,25 +127,25 @@ a {
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(247, 246, 242, 0.92);
+  background: rgba(17, 22, 34, 0.93);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   transition: box-shadow 0.22s ease, background-color 0.22s ease;
 }
 
 .navbar.is-scrolled {
-  background: rgba(247, 246, 242, 0.98);
-  box-shadow: 0 8px 24px -14px rgba(20, 28, 43, 0.16);
+  background: rgba(13, 18, 29, 0.98);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
 }
 
 .scroll-progress {
   position: absolute;
   left: 0;
   bottom: -1px;
-  height: 2px;
+  height: 2.5px;
   width: 0%;
-  background: linear-gradient(90deg, var(--brand-red), var(--brand-blue));
+  background: linear-gradient(90deg, var(--brand-red), var(--brand-brass));
   transition: width 0.08s linear;
   pointer-events: none;
 }
@@ -143,9 +169,13 @@ a {
   width: 42px;
   height: 42px;
   flex-shrink: 0;
+  padding: 3px;
+  border-radius: 6px;
+  background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
 }
 
 .brand-logo img {
@@ -161,8 +191,8 @@ a {
 .brand-title {
   font-size: 13.5px;
   font-weight: 800;
-  letter-spacing: 0.03em;
-  color: var(--ink-900);
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -175,7 +205,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-500);
+  color: var(--brand-brass);
   margin-top: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -185,53 +215,43 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 28px;
 }
 
 .nav-link {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  padding: 4px 0;
-  color: var(--ink-600);
-  transition: color 0.16s ease;
-  white-space: nowrap;
-}
-
-.nav-link-num {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--ink-500);
-  letter-spacing: 0.05em;
-}
-
-.nav-link-label {
-  font-size: 12px;
-  font-weight: 700;
+  padding: 8px 0;
+  font-size: 12.5px;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--ink-light-muted);
+  transition: color 0.16s ease;
+  white-space: nowrap;
 }
 
 .nav-link:hover,
 .nav-link:focus-visible,
 .nav-link.is-active {
-  color: var(--ink-900);
+  color: #FFFFFF;
 }
 
-.nav-link.is-active .nav-link-num {
-  color: var(--brand-red);
-}
-
-.nav-link.is-active::after {
+.nav-link::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -4px;
+  bottom: 0;
   height: 2px;
   background: var(--brand-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
 }
 
 .nav-toggle {
@@ -241,16 +261,16 @@ a {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--rule);
-  background: var(--surface);
-  color: var(--ink-900);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
   cursor: pointer;
 }
 
 .mobile-menu {
   display: none;
-  border-top: 1px solid var(--rule);
-  background: var(--canvas);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #101521;
   padding: 14px var(--gutter) 20px;
 }
 
@@ -265,35 +285,37 @@ a {
 }
 
 .mobile-nav-list a {
-  padding: 10px 8px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 14px;
-  font-weight: 700;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ink-900);
+  color: var(--ink-light-muted);
+}
+
+.mobile-nav-list a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
 }
 
 /* ==========================================================================
-   Tombol Tajam Swiss Editorial
+   Buttons
    ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   padding: 13px 24px;
   border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  line-height: 1.2;
+  border: 1.5px solid transparent;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
-  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
 }
 
 .btn:active {
@@ -302,437 +324,513 @@ a {
 
 .btn-red {
   background: var(--brand-red);
-  color: var(--surface);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -10px rgba(224, 49, 25, 0.65);
 }
 
 .btn-red:hover {
   background: var(--brand-red-hover);
-  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(224, 49, 25, 0.78);
 }
 
-.btn-dark {
-  background: var(--ink-900);
-  color: var(--surface);
+.btn-glass {
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(8px);
 }
 
-.btn-dark:hover {
-  background: #233047;
-  transform: translateY(-1px);
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #FFFFFF;
 }
 
-.btn-outline {
-  background: transparent;
+.btn-light {
+  background: #FFFFFF;
   color: var(--ink-900);
-  border-color: var(--ink-900);
 }
 
-.btn-outline:hover {
-  background: var(--ink-900);
-  color: var(--surface);
+.btn-light:hover {
+  background: var(--warm-sand);
 }
 
 /* ==========================================================================
-   Section Utilities & Typographic Hierarchy
+   Hero Section — Full-Bleed Executive Corporate Banner
    ========================================================================== */
-.section {
-  padding: clamp(64px, 7.5vw, 96px) 0;
-  border-top: 1px solid var(--rule);
-}
-
-.section-alt {
-  background: var(--canvas-alt);
-}
-
-.section-bar {
+.hero {
+  position: relative;
+  min-height: clamp(560px, 78vh, 720px);
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: clamp(32px, 4vw, 48px);
+  background: var(--exec-dark);
+  color: #FFFFFF;
+  overflow: hidden;
+  border-bottom: 3px solid var(--brand-brass);
 }
 
-.section-head {
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transform: scale(1.04);
+  will-change: transform;
+  filter: saturate(0.92) contrast(1.05);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(102deg, rgba(13, 18, 29, 0.94) 0%, rgba(15, 22, 36, 0.84) 48%, rgba(17, 24, 39, 0.42) 100%),
+    linear-gradient(180deg, rgba(13, 18, 29, 0.25) 0%, rgba(13, 18, 29, 0.78) 100%);
+}
+
+.hero-main {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(56px, 8vw, 96px);
+  padding-bottom: clamp(40px, 6vw, 64px);
+}
+
+.hero-content {
   max-width: 720px;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brand-blue);
-  margin-bottom: 12px;
-}
-
-.section-title {
-  margin: 0 0 12px;
-  font-size: clamp(26px, 3.4vw, 40px);
-  font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  color: var(--ink-900);
-}
-
-.section-desc {
-  margin: 0;
-  font-size: 15.5px;
-  color: var(--ink-600);
-  max-width: 620px;
-}
-
-.section-meta-link {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-700);
-  border-bottom: 1px solid var(--ink-900);
-  padding-bottom: 3px;
-}
-
-.section-meta-link:hover {
-  color: var(--brand-red);
-  border-color: var(--brand-red);
-}
-
-.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.data-placeholder {
+.hero-kicker {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  border-radius: 3px;
-  background: var(--warn-bg);
-  border: 1px dashed var(--warn-border);
-  color: var(--warn-text);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   Hero Section — Modern Swiss Engineering Editorial (Asimetris & Lapang)
-   ========================================================================== */
-.hero {
-  padding: clamp(48px, 6vw, 84px) 0 clamp(56px, 6.5vw, 84px);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: center;
-}
-
-.hero-kicker {
+  gap: 10px;
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--brand-blue);
+  color: var(--brand-brass);
   margin-bottom: 18px;
 }
 
+.hero-kicker::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--brand-red);
+}
+
 .hero-title {
-  margin: 0 0 22px;
-  font-size: clamp(34px, 4.8vw, 58px);
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 1.04;
-  text-transform: uppercase;
-  color: var(--ink-900);
+  margin: 0;
+  font-size: clamp(32px, 4.8vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+.hero-title span {
+  color: #F3C98B;
 }
 
 .hero-lead {
-  margin: 0 0 28px;
-  font-size: 15.5px;
-  line-height: 1.7;
-  color: var(--ink-600);
-  max-width: 520px;
+  margin: 22px 0 0;
+  max-width: 610px;
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.72;
+  color: var(--ink-light-muted);
 }
 
 .hero-lead strong {
-  color: var(--ink-900);
+  color: #FFFFFF;
+  font-weight: 700;
 }
 
 .hero-actions {
+  margin-top: 30px;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 28px;
-}
-
-.hero-specs {
-  padding-top: 18px;
-  border-top: 1px solid var(--rule);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink-500);
-  line-height: 1.7;
-}
-
-.hero-figure {
-  margin: 0;
-}
-
-.hero-photo-frame {
-  position: relative;
-  overflow: hidden;
-  background: var(--ink-900);
-  aspect-ratio: 16 / 10.5;
-  box-shadow: var(--shadow-soft);
-}
-
-.hero-photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  will-change: transform;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-photo-frame:hover img {
-  transform: scale(1.03);
-}
-
-.hero-figcaption {
-  margin-top: 10px;
-  display: flex;
-  justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
+}
+
+/* Executive Capability Strip di Dasar Hero */
+.hero-strip {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(13, 18, 29, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.hero-pillar {
+  padding: 20px 20px 20px 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-pillar:not(:first-child) {
+  padding-left: 20px;
+}
+
+.hero-pillar:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.hero-pillar-label {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-500);
+  color: var(--brand-brass);
+  margin-bottom: 4px;
+}
+
+.hero-pillar-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.4;
 }
 
 /* ==========================================================================
-   Seksi Layanan — Asymmetric Photo-First Swiss Bento Grid (Tanpa Kotak Kaku)
+   Section Scaffolding (Warm Sand, Warm Ivory, Executive Dark)
    ========================================================================== */
-.bento-services {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: minmax(240px, auto);
-  gap: 16px;
+.section {
+  padding-block: clamp(64px, 8vw, 96px);
+  background: var(--warm-sand);
 }
 
-.bento-card {
-  position: relative;
+.section-ivory {
+  background: var(--warm-ivory);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-dark {
+  background: var(--exec-dark);
+  color: var(--ink-light);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: clamp(32px, 4.5vw, 48px);
+}
+
+.section-head {
+  max-width: 680px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-red);
+  margin-bottom: 10px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--brand-red);
+}
+
+.section-dark .eyebrow {
+  color: var(--brand-brass);
+}
+
+.section-dark .eyebrow::before {
+  background: var(--brand-brass);
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(25px, 3.2vw, 38px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+}
+
+.section-dark .section-title {
+  color: #FFFFFF;
+}
+
+.section-desc {
+  margin: 12px 0 0;
+  font-size: 15.5px;
+  color: var(--ink-600);
+  line-height: 1.68;
+}
+
+.section-dark .section-desc {
+  color: var(--ink-light-muted);
+}
+
+.section-link {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-900);
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--brand-red);
+  transition: color 0.16s ease;
+}
+
+.section-link:hover {
+  color: var(--brand-red);
+}
+
+/* ==========================================================================
+   Seksi 01: Executive 2x2 Photo-Topped Service Cards
+   ========================================================================== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--ink-900);
-  color: var(--surface);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: 260px;
-  cursor: zoom-in;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
-.bento-card--tall {
-  grid-column: span 6;
-  grid-row: span 2;
-  min-height: 536px;
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--brand-brass);
 }
 
-.bento-card--wide {
-  grid-column: span 6;
+.service-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--exec-dark-2);
 }
 
-.bento-card--half {
-  grid-column: span 3;
-}
-
-.bento-bg {
-  position: absolute;
-  inset: 0;
+.service-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s ease;
 }
 
-.bento-card:hover .bento-bg {
+.service-card:hover .service-media img {
   transform: scale(1.05);
 }
 
-.bento-scrim {
+.service-num-badge {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(20, 28, 43, 0.08) 25%, rgba(20, 28, 43, 0.88) 100%);
-  pointer-events: none;
-}
-
-.bento-content {
-  position: relative;
-  z-index: 2;
-  padding: 22px 24px;
-}
-
-.bento-code {
+  left: 16px;
+  top: 16px;
+  padding: 5px 11px;
+  border-radius: 3px;
+  background: rgba(17, 22, 34, 0.88);
+  border-left: 3px solid var(--brand-red);
+  color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #E2E8F0;
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
-.bento-code span {
-  color: var(--brand-red);
-}
-
-.bento-title {
-  margin: 0 0 6px;
-  font-size: clamp(17px, 1.8vw, 22px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: var(--surface);
-}
-
-.bento-desc {
-  margin: 0;
-  font-size: 13px;
-  color: #CBD5E1;
-  line-height: 1.5;
-}
-
-.bento-zoom-hint {
+.service-zoom-pill {
   position: absolute;
-  top: 14px;
   right: 14px;
-  z-index: 2;
-  padding: 4px 10px;
-  background: rgba(20, 28, 43, 0.78);
-  color: var(--surface);
+  bottom: 14px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: rgba(17, 22, 34, 0.82);
+  color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.bento-card:hover .bento-zoom-hint {
+.service-card:hover .service-zoom-pill {
   opacity: 1;
+  transform: translateY(0);
+}
+
+.service-body {
+  padding: 24px 26px 26px;
+  border-top: 3px solid var(--exec-dark);
+  transition: border-top-color 0.22s ease;
+}
+
+.service-card:hover .service-body {
+  border-top-color: var(--brand-red);
+}
+
+.service-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-red);
+  margin-bottom: 6px;
+}
+
+.service-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink-900);
+  line-height: 1.28;
+}
+
+.service-desc {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-600);
+  line-height: 1.66;
 }
 
 /* ==========================================================================
-   Keunggulan, Alur Kerja 4 Langkah & Standar Material (Editorial Lines)
+   Seksi 02: Dark Executive Band (Keunggulan, Alur Kerja, Material)
    ========================================================================== */
-.editorial-3col {
+.pillars-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 2px solid var(--ink-900);
-  margin-bottom: 44px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
 
-.editorial-col {
-  padding: 26px 24px 26px 0;
-  border-bottom: 1px solid var(--rule);
+.pillar-card {
+  background: var(--exec-card);
+  border: 1px solid var(--exec-border);
+  border-top: 3px solid var(--brand-brass);
+  border-radius: var(--radius-md);
+  padding: 26px 24px;
 }
 
-.editorial-col + .editorial-col {
-  padding-left: 24px;
-  border-left: 1px solid var(--rule);
-}
-
-.editorial-num {
+.pillar-num {
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--brand-red);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--brand-brass);
   margin-bottom: 10px;
 }
 
-.editorial-col h3 {
-  margin: 0 0 8px;
+.pillar-card h3 {
+  margin: 0 0 10px;
   font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ink-900);
+  font-weight: 700;
+  color: #FFFFFF;
 }
 
-.editorial-col p {
+.pillar-card p {
   margin: 0;
-  font-size: 14px;
-  color: var(--ink-600);
+  font-size: 14.2px;
+  color: var(--ink-light-muted);
+  line-height: 1.66;
 }
 
-.steps-grid {
+.workflow-strip {
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 1px solid var(--exec-border);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
-  margin-bottom: 40px;
 }
 
-.step-item {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  padding: 22px 20px;
+.step-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--exec-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
 }
 
-.step-num {
+.step-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: rgba(224, 49, 25, 0.18);
+  border: 1px solid rgba(224, 49, 25, 0.45);
+  color: #FCA5A5;
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--brand-blue);
-  margin-bottom: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
 }
 
-.step-item h3 {
-  margin: 0 0 6px;
-  font-size: 15.5px;
-  font-weight: 800;
-  color: var(--ink-900);
+.step-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
 }
 
-.step-item p {
+.step-card p {
   margin: 0;
-  font-size: 13.5px;
-  color: var(--ink-600);
+  font-size: 13.8px;
+  color: var(--ink-light-dim);
+  line-height: 1.6;
 }
 
-/* Standar Teknis & Referensi Material Proyek (Teks Aman Tanpa Logo Merek) */
-.materials-box {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--ink-900);
-  padding: 26px;
+.materials-panel {
+  margin-top: 32px;
+  background: #171F30;
+  border: 1px solid rgba(200, 155, 84, 0.3);
+  border-radius: var(--radius-md);
+  padding: 28px;
 }
 
 .materials-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--exec-border);
 }
 
 .materials-head h3 {
   margin: 0;
-  font-size: 16.5px;
-  font-weight: 800;
-  color: var(--ink-900);
+  font-size: 17px;
+  font-weight: 700;
+  color: #FFFFFF;
 }
 
 .std-badges {
@@ -743,150 +841,131 @@ a {
 
 .std-badge {
   padding: 4px 10px;
-  background: var(--canvas-alt);
-  border: 1px solid var(--rule);
-  color: var(--ink-900);
+  border-radius: 3px;
+  background: rgba(200, 155, 84, 0.15);
+  border: 1px solid rgba(200, 155, 84, 0.45);
+  color: #F3C98B;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .materials-grid {
+  margin-top: 20px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
 .material-group-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--brand-blue);
-  margin-bottom: 5px;
+  text-transform: uppercase;
+  color: var(--brand-brass);
+  margin-bottom: 6px;
 }
 
 .material-group-list {
   margin: 0;
-  font-size: 13px;
-  color: var(--ink-600);
-  line-height: 1.55;
+  font-size: 13.8px;
+  color: var(--ink-light-muted);
+  line-height: 1.6;
 }
 
 .materials-note {
-  margin: 16px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
-  font-size: 12px;
-  color: var(--ink-500);
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--exec-border);
+  font-size: 12.2px;
+  color: var(--ink-light-dim);
 }
 
 /* ==========================================================================
-   Portofolio Pekerjaan dengan Filter Kategori
+   Seksi 03: Portofolio & Filter Kategori
    ========================================================================== */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   margin-bottom: 28px;
 }
 
 .filter-btn {
-  padding: 8px 16px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--rule);
   background: var(--surface);
-  color: var(--ink-600);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  color: var(--ink-700);
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .filter-btn:hover {
-  border-color: var(--ink-900);
+  border-color: var(--exec-dark);
   color: var(--ink-900);
 }
 
 .filter-btn.is-active {
-  background: var(--ink-900);
-  border-color: var(--ink-900);
-  color: var(--surface);
+  background: var(--exec-dark);
+  border-color: var(--exec-dark);
+  color: #FFFFFF;
 }
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 
 .project-card {
   background: var(--surface);
   border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-hover);
-  border-color: var(--ink-900);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .project-card.is-hidden {
   display: none;
 }
 
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--brand-brass);
+}
+
 .card-media {
   position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--ink-900);
-  cursor: zoom-in;
+  background: var(--exec-dark-2);
 }
 
 .card-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s ease;
 }
 
 .project-card:hover .card-media img {
-  transform: scale(1.04);
-}
-
-.card-media::after {
-  content: "PERBESAR";
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  padding: 4px 9px;
-  background: rgba(20, 28, 43, 0.84);
-  color: var(--surface);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  pointer-events: none;
-}
-
-.project-card:hover .card-media::after {
-  opacity: 1;
+  transform: scale(1.05);
 }
 
 .project-body {
   padding: 22px 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
   flex: 1;
 }
 
@@ -895,143 +974,178 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
+  margin-bottom: 10px;
 }
 
 .project-tag {
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: rgba(224, 49, 25, 0.1);
+  color: var(--brand-red);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--brand-red);
 }
 
 .project-scope {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
+  font-weight: 600;
   color: var(--ink-500);
-  text-transform: uppercase;
 }
 
 .project-title {
   margin: 0;
-  font-size: 18px;
+  font-size: 18.5px;
   font-weight: 800;
-  letter-spacing: -0.02em;
   color: var(--ink-900);
-  line-height: 1.28;
+  line-height: 1.3;
 }
 
 .project-desc {
-  margin: 0;
-  font-size: 14px;
+  margin: 10px 0 0;
+  font-size: 14.2px;
   color: var(--ink-600);
+  line-height: 1.64;
+  flex: 1;
 }
 
 .project-meta {
-  margin: auto 0 0;
+  margin: 16px 0 0;
   padding-top: 12px;
   border-top: 1px solid var(--rule);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink-900);
+  font-size: 12.8px;
+  font-weight: 600;
+  color: var(--ink-700);
 }
 
 /* ==========================================================================
-   Legalitas, Unduh Profil PDF & Validasi QR Sekunder
+   Seksi 04: Legalitas & Sertifikasi + Dark Executive Action Bar
    ========================================================================== */
 .legal-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
 
 .legal-card {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-top: 3px solid var(--ink-900);
+  border-left: 3px solid var(--brand-brass);
+  border-radius: var(--radius-md);
   padding: 22px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  box-shadow: var(--shadow-card);
 }
 
 .legal-kicker {
+  display: block;
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--brand-blue);
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-bottom: 6px;
 }
 
 .legal-title {
-  margin: 0;
-  font-size: 15.5px;
+  margin: 0 0 12px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--ink-900);
+  line-height: 1.3;
+}
+
+.data-placeholder {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: var(--warn-bg);
+  border: 1px dashed var(--warn-border);
+  color: var(--warn-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 
 .legal-desc {
   margin: 0;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--ink-600);
+  line-height: 1.56;
 }
 
-.verify-footnote {
+.verify-banner {
   margin-top: 28px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  padding: 22px 24px;
+  background: var(--exec-dark);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--brand-red);
+  padding: 28px 30px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  flex-wrap: wrap;
+  box-shadow: 0 18px 36px -18px rgba(17, 22, 34, 0.45);
 }
 
-.verify-footnote-text h3 {
-  margin: 0 0 4px;
-  font-size: 15.5px;
+.verify-banner-text {
+  max-width: 640px;
+}
+
+.verify-banner-text h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
   font-weight: 800;
-  color: var(--ink-900);
+  color: #FFFFFF;
 }
 
-.verify-footnote-text p {
+.verify-banner-text p {
   margin: 0;
-  font-size: 13.5px;
-  color: var(--ink-600);
-  max-width: 620px;
+  font-size: 14px;
+  color: var(--ink-light-muted);
+  line-height: 1.6;
 }
 
 .legal-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 /* ==========================================================================
-   FAQ Accordion (5 Pertanyaan Umum)
+   Seksi 05: FAQ Singkat
    ========================================================================== */
 .faq-list {
   display: flex;
   flex-direction: column;
-  border-top: 2px solid var(--ink-900);
+  gap: 12px;
   max-width: 900px;
 }
 
 .faq-item {
-  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--exec-dark);
 }
 
 .faq-q {
   list-style: none;
-  cursor: pointer;
-  padding: 20px 4px;
-  font-size: 16px;
-  font-weight: 800;
+  padding: 18px 22px;
+  font-size: 15.5px;
+  font-weight: 700;
   color: var(--ink-900);
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1046,46 +1160,46 @@ a {
   content: "+";
   font-family: var(--font-mono);
   font-size: 20px;
-  font-weight: 700;
-  color: var(--ink-900);
+  font-weight: 500;
+  color: var(--brand-red);
   flex-shrink: 0;
+  transition: transform 0.2s ease;
 }
 
 .faq-item[open] .faq-q::after {
-  content: "−";
-  color: var(--brand-red);
+  transform: rotate(45deg);
 }
 
 .faq-a {
-  padding: 0 4px 20px;
+  padding: 0 22px 20px;
   font-size: 14.5px;
   color: var(--ink-600);
   line-height: 1.68;
-  max-width: 780px;
 }
 
 /* ==========================================================================
-   Footer Korporat 3 Kolom (Mengikuti Referensi Pengguna)
+   Footer Korporat 3 Kolom (Persis Referensi Pengguna)
    ========================================================================== */
 .site-footer {
   margin-top: auto;
-  background: var(--surface);
-  border-top: 1px solid var(--rule);
-  color: var(--ink-900);
+  background: #FFFFFF;
+  color: #1A2230;
+  border-top: 1px solid #E5E7EB;
 }
 
 .footer-main {
+  padding-block: clamp(48px, 6vw, 72px);
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.15fr);
-  gap: clamp(32px, 5vw, 64px);
-  padding: clamp(48px, 6vw, 72px) 0 clamp(36px, 4.5vw, 52px);
+  grid-template-columns: 1.35fr 0.85fr 1.15fr;
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: start;
 }
 
 .footer-brand-lockup {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .footer-brand-lockup img {
@@ -1098,41 +1212,41 @@ a {
 .footer-brand-divider {
   width: 1.5px;
   height: 54px;
-  background: var(--ink-700);
+  background: #4B5563;
   flex-shrink: 0;
 }
 
 .footer-brand-name {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--ink-900);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #374151;
+  letter-spacing: -0.01em;
 }
 
 .footer-company-bold {
-  margin: 0 0 8px;
-  font-size: 15px;
+  margin: 0 0 10px;
+  font-size: 15.5px;
   font-weight: 800;
-  color: var(--ink-900);
+  color: #111827;
 }
 
 .footer-company-desc {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.68;
-  color: var(--ink-600);
   max-width: 340px;
+  font-size: 14.2px;
+  line-height: 1.68;
+  color: #374151;
 }
 
 .footer-col-title {
   display: inline-block;
   margin: 0 0 22px;
-  padding-bottom: 6px;
-  border-bottom: 2.5px solid var(--ink-900);
-  font-size: 18px;
+  padding-bottom: 7px;
+  font-size: 19px;
   font-weight: 700;
-  color: var(--ink-900);
-  letter-spacing: -0.01em;
+  color: #111827;
+  border-bottom: 2.5px solid #111827;
 }
 
 .footer-nav-list {
@@ -1141,13 +1255,13 @@ a {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 13px;
 }
 
 .footer-nav-list a {
-  font-size: 14.5px;
-  color: var(--ink-700);
-  transition: color 0.15s ease;
+  font-size: 14.8px;
+  color: #1F2937;
+  transition: color 0.16s ease;
 }
 
 .footer-nav-list a:hover {
@@ -1160,55 +1274,112 @@ a {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .footer-contact-row {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  font-size: 14px;
-  color: var(--ink-700);
-  line-height: 1.55;
+  gap: 14px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #1F2937;
 }
 
 .footer-contact-row svg {
-  width: 18px;
-  height: 18px;
-  color: var(--ink-900);
+  width: 19px;
+  height: 19px;
   flex-shrink: 0;
   margin-top: 3px;
+  color: #111827;
 }
 
 .footer-contact-row a:hover {
-  color: var(--brand-blue);
+  color: var(--brand-red);
   text-decoration: underline;
 }
 
 .footer-map-link {
   display: inline-block;
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--brand-blue);
-  border-bottom: 1px solid var(--brand-blue);
+  color: var(--brand-red);
 }
 
 .footer-bottom {
-  border-top: 1.5px solid var(--ink-900);
-  padding: 18px 0 22px;
-  font-size: 13px;
-  color: var(--ink-600);
+  border-top: 1.5px solid #1F2937;
+  padding-block: 18px;
+  font-size: 13.5px;
+  color: #374151;
 }
 
 /* ==========================================================================
-   Lightbox Modal, Animasi Scroll & Tombol WhatsApp Mengambang Bulat (Tunggal)
+   Floating WhatsApp (1 Tombol Bulat Hijau Kiri Bawah) & Back-to-Top
+   ========================================================================== */
+.fab-wa-left {
+  position: fixed;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 90;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--brand-wa);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fab-wa-left:hover {
+  background: var(--brand-wa-hover);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 14px 30px rgba(37, 211, 102, 0.56);
+}
+
+.fab-top-right {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 85;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--exec-dark);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  box-shadow: 0 10px 24px rgba(17, 22, 34, 0.35);
+  transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.18s ease;
+}
+
+.fab-top-right.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.fab-top-right:hover {
+  background: var(--brand-red);
+}
+
+/* ==========================================================================
+   Lightbox Modal Foto
    ========================================================================== */
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 250;
-  background: rgba(20, 28, 43, 0.9);
+  z-index: 200;
+  background: rgba(11, 15, 24, 0.88);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -1228,305 +1399,234 @@ a {
   position: relative;
   width: 100%;
   max-width: 920px;
-  background: var(--surface);
+  background: var(--exec-dark-2);
+  border: 1px solid var(--exec-border);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  transform: scale(0.96);
-  transition: transform 0.22s ease;
-}
-
-.lightbox.is-open .lightbox-dialog {
-  transform: scale(1);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
 }
 
 .lightbox-close {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  right: 14px;
+  top: 14px;
   z-index: 2;
   width: 38px;
   height: 38px;
-  border-radius: 999px;
-  border: none;
-  background: rgba(20, 28, 43, 0.85);
-  color: var(--surface);
-  font-size: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(17, 22, 34, 0.85);
+  color: #FFFFFF;
+  font-size: 24px;
+  line-height: 1;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .lightbox-close:hover {
   background: var(--brand-red);
+  border-color: var(--brand-red);
 }
 
 .lightbox-img {
   width: 100%;
   max-height: 70vh;
   object-fit: contain;
-  background: var(--ink-900);
+  background: #0B0F18;
 }
 
 .lightbox-caption {
-  padding: 16px 20px;
-  border-top: 1px solid var(--rule);
+  padding: 18px 22px;
+  color: #FFFFFF;
 }
 
 .lightbox-title {
-  margin: 0 0 4px;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--ink-900);
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .lightbox-desc {
   margin: 0;
-  font-size: 13.5px;
-  color: var(--ink-600);
+  font-size: 13.8px;
+  color: var(--ink-light-muted);
 }
 
-.skip-link {
-  position: fixed;
-  top: -100px;
-  left: 16px;
-  z-index: 200;
-  padding: 10px 16px;
-  background: var(--ink-900);
-  color: var(--surface);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.skip-link:focus {
-  top: 14px;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--brand-blue);
-  outline-offset: 2px;
-}
-
-/* Scroll-Reveal Halus */
+/* ==========================================================================
+   Scroll-Reveal Motion
+   ========================================================================== */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translateY(20px);
   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal,
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* Tombol Mengambang: WhatsApp Bulat Hijau (Persis Referensi) + Back-to-Top */
-.fab-wa-left {
-  position: fixed;
-  left: max(20px, env(safe-area-inset-left));
-  bottom: max(20px, env(safe-area-inset-bottom));
-  z-index: 95;
-  width: 58px;
-  height: 58px;
-  border-radius: 999px;
-  background: var(--brand-wa);
-  color: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 10px 24px -6px rgba(37, 211, 102, 0.55);
-  transition: transform 0.2s ease, background-color 0.16s ease;
-}
-
-.fab-wa-left:hover {
-  background: var(--brand-wa-hover);
-  transform: translateY(-3px) scale(1.04);
-}
-
-.fab-top-right {
-  position: fixed;
-  right: max(20px, env(safe-area-inset-right));
-  bottom: max(22px, env(safe-area-inset-bottom));
-  z-index: 95;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid var(--rule);
-  background: var(--surface);
-  color: var(--ink-900);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: var(--shadow-soft);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.16s ease;
-}
-
-.fab-top-right.is-visible {
-  opacity: 1;
-  pointer-events: auto;
   transform: translateY(0);
 }
 
-.fab-top-right:hover {
-  background: var(--ink-900);
-  color: var(--surface);
-}
-
-/* Kop Resmi Khusus Cetak PDF */
+/* ==========================================================================
+   Print Letterhead & Print-to-PDF Styles
+   ========================================================================== */
 .print-letterhead {
   display: none;
 }
 
-/* ==========================================================================
-   Responsif Multi-Form-Factor
-   ========================================================================== */
-@media (max-width: 1080px) {
-  .bento-card--tall {
-    grid-column: span 12;
-    grid-row: span 1;
-    min-height: 320px;
+@media print {
+  body {
+    padding-top: 0;
+    background: #FFFFFF;
+    color: #111827;
   }
-
-  .bento-card--wide,
-  .bento-card--half {
-    grid-column: span 6;
+  .navbar,
+  .fab-wa-left,
+  .fab-top-right,
+  .filter-bar,
+  .hero-actions,
+  .legal-actions,
+  .lightbox,
+  .service-zoom-pill {
+    display: none !important;
   }
-
-  .steps-grid,
-  .legal-grid,
-  .materials-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .print-letterhead {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-block: 14px;
+    border-bottom: 2px solid #111827;
+    margin-bottom: 18px;
+  }
+  .print-letterhead-title {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .print-letterhead-sub {
+    font-size: 11px;
+    color: #374151;
+  }
+  .hero,
+  .section-dark,
+  .verify-banner {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border-color: #D1D5DB !important;
+  }
+  .hero-bg,
+  .hero-scrim {
+    display: none !important;
+  }
+  .hero-title,
+  .hero-title span,
+  .hero-lead,
+  .hero-pillar-text,
+  .section-dark .section-title,
+  .section-dark .section-desc,
+  .pillar-card h3,
+  .pillar-card p,
+  .step-card h3,
+  .step-card p,
+  .materials-head h3,
+  .material-group-list,
+  .verify-banner-text h3,
+  .verify-banner-text p {
+    color: #111827 !important;
+  }
+  .pillar-card,
+  .step-card,
+  .materials-panel {
+    background: #F9FAFB !important;
+    border-color: #D1D5DB !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
-@media (max-width: 900px) {
-  .hero-grid,
-  .editorial-3col,
-  .footer-main {
+/* ==========================================================================
+   Responsive Breakpoints (Desktop, Tablet, Mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-pillar {
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .hero-pillar:nth-child(2n) {
+    border-right: none;
+  }
+  .hero-pillar:first-child {
+    padding-left: 0;
+  }
+  .hero-pillar:nth-child(3) {
+    padding-left: 0;
+  }
+  .pillars-grid {
     grid-template-columns: 1fr;
   }
-
-  .editorial-col {
-    padding: 22px 0;
+  .workflow-strip,
+  .materials-grid,
+  .legal-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-
-  .editorial-col + .editorial-col {
-    padding-left: 0;
-    border-left: none;
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
   }
+}
 
+@media (max-width: 820px) {
   .nav-links {
     display: none;
   }
-
   .nav-toggle {
     display: inline-flex;
   }
-}
-
-@media (max-width: 680px) {
-  .bento-card--wide,
-  .bento-card--half,
-  .portfolio-grid,
-  .steps-grid,
-  .legal-grid,
-  .materials-grid {
-    grid-column: span 12;
+  .services-grid,
+  .portfolio-grid {
     grid-template-columns: 1fr;
   }
+}
 
-  .bento-services {
-    display: flex;
-    flex-direction: column;
+@media (max-width: 600px) {
+  :root {
+    --navbar-height: 68px;
   }
-
-  .bento-card,
-  .bento-card--tall {
-    min-height: 240px;
+  .brand-title {
+    font-size: 12.5px;
   }
-
-  .hero-actions .btn,
-  .legal-actions .btn {
-    width: 100%;
+  .brand-sub {
+    font-size: 9px;
   }
-
+  .hero-strip-grid,
+  .workflow-strip,
+  .materials-grid,
+  .legal-grid,
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+  .hero-pillar {
+    padding: 14px 0 !important;
+    border-right: none;
+  }
+  .verify-banner {
+    padding: 22px 20px;
+  }
   .fab-wa-left {
     width: 52px;
     height: 52px;
   }
 }
 
-@media print {
-  .print-letterhead {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 0 0 16px;
-    margin-bottom: 18px;
-    border-bottom: 2px solid #141C2B;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-
-  .print-letterhead img {
-    width: 54px;
-    height: 54px;
-    object-fit: contain;
-  }
-
-  .print-letterhead-title {
-    font-size: 18px;
-    font-weight: 800;
-  }
-
-  .print-letterhead-sub {
-    font-size: 12px;
-    color: #525E70;
-  }
-
-  .skip-link,
-  .navbar,
-  .mobile-menu,
-  .fab-wa-left,
-  .fab-top-right,
-  .filter-bar,
-  .hero-actions,
-  .verify-footnote,
-  .lightbox,
-  .bento-zoom-hint,
-  .card-media::after {
-    display: none !important;
-  }
-
-  body {
-    padding-top: 0;
-    background: #FFFFFF;
-  }
-
-  .section,
-  .section-alt,
-  .hero {
-    padding: 18px 0;
-    background: #FFFFFF;
-  }
-
   .reveal {
-    opacity: 1 !important;
-    transform: none !important;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
