@@ -356,20 +356,24 @@ a {
 .hero-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: clamp(500px, 66vh, 620px);
+  min-height: clamp(460px, 58vh, 570px);
   background: var(--navy-900);
   overflow: hidden;
+  border-bottom: 3px solid var(--accent);
 }
 
 .hero-left {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  background: linear-gradient(155deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(234, 76, 29, 0.14), transparent 48%),
+    linear-gradient(155deg, #0C1F3D 0%, #132E59 100%);
   color: #FFFFFF;
-  padding-block: clamp(44px, 5.5vw, 72px);
+  padding-block: clamp(38px, 4.6vw, 60px);
   padding-left: max(var(--gutter), env(safe-area-inset-left));
-  padding-right: clamp(28px, 4.2vw, 60px);
+  padding-right: clamp(28px, 4.2vw, 56px);
 }
 
 .hero-left-inner {
@@ -383,7 +387,7 @@ a {
   gap: 10px;
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: #FF784E;
   margin-bottom: 14px;
