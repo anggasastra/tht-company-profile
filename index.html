@@ -158,7 +158,7 @@
         <div class="hero-left-inner">
           <div class="hero-kicker">Kontraktor MEP, Kelistrikan &amp; Perdagangan Umum</div>
           <h1 class="hero-title">
-            Mitra Terpercaya Rekayasa MEP, Kelistrikan &amp; Pengadaan Instansi
+            Mitra Terpercaya <span class="hero-title-accent">Rekayasa MEP, Kelistrikan</span> &amp; Pengadaan Instansi
           </h1>
           <p class="hero-lead">
             <strong>CV. Tri Hasta Tunggalindo</strong> melayani pekerjaan MEP, instalasi listrik &amp; genset gedung,
@@ -251,6 +251,9 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
               </button>
             </div>
+          </div>
+          <div class="hero-progress-track" aria-hidden="true">
+            <div class="hero-progress-fill" id="hero-progress-fill"></div>
           </div>
         </div>
       </div>
@@ -525,6 +528,34 @@
             <div>
               <div class="material-group-label">Genset &amp; Automasi</div>
               <p class="material-group-list">Panel ATS/AMF, motor pintu pagar otomatis, sensor pengaman, dan komponen panel kontrol.</p>
+            </div>
+          </div>
+          <div class="brand-marquee" aria-label="Referensi Merek dan Standar Teknis">
+            <div class="brand-marquee-track">
+              <span class="brand-chip">Schneider Electric</span>
+              <span class="brand-chip">ABB</span>
+              <span class="brand-chip">Siemens</span>
+              <span class="brand-chip">Chint</span>
+              <span class="brand-chip">Grundfos</span>
+              <span class="brand-chip">Ebara</span>
+              <span class="brand-chip">Tsurumi</span>
+              <span class="brand-chip">Supreme</span>
+              <span class="brand-chip">Kabelmetal</span>
+              <span class="brand-chip">PUIL 2011</span>
+              <span class="brand-chip">SNI</span>
+              <span class="brand-chip">IEC 60364-6</span>
+              <span class="brand-chip" aria-hidden="true">Schneider Electric</span>
+              <span class="brand-chip" aria-hidden="true">ABB</span>
+              <span class="brand-chip" aria-hidden="true">Siemens</span>
+              <span class="brand-chip" aria-hidden="true">Chint</span>
+              <span class="brand-chip" aria-hidden="true">Grundfos</span>
+              <span class="brand-chip" aria-hidden="true">Ebara</span>
+              <span class="brand-chip" aria-hidden="true">Tsurumi</span>
+              <span class="brand-chip" aria-hidden="true">Supreme</span>
+              <span class="brand-chip" aria-hidden="true">Kabelmetal</span>
+              <span class="brand-chip" aria-hidden="true">PUIL 2011</span>
+              <span class="brand-chip" aria-hidden="true">SNI</span>
+              <span class="brand-chip" aria-hidden="true">IEC 60364-6</span>
             </div>
           </div>
           <p class="materials-note">
@@ -1057,6 +1088,17 @@
           })(hs);
         }
 
+        var heroProgressEl = document.getElementById("hero-progress-fill");
+
+        function resetHeroProgress(run) {
+          if (!heroProgressEl) return;
+          heroProgressEl.classList.remove("is-running");
+          void heroProgressEl.offsetWidth;
+          if (run && !reduceMotionInit) {
+            heroProgressEl.classList.add("is-running");
+          }
+        }
+
         function goHeroSlide(nextIdx) {
           heroIdx = (nextIdx + heroSlides.length) % heroSlides.length;
           for (var i = 0; i < heroSlides.length; i++) {
@@ -1068,6 +1110,7 @@
           if (heroCaptionEl) {
             heroCaptionEl.textContent = heroSlides[heroIdx].getAttribute("data-caption") || "";
           }
+          resetHeroProgress(Boolean(heroTimer));
         }
 
         function startHeroAuto() {
@@ -1076,6 +1119,7 @@
           heroTimer = window.setInterval(function () {
             goHeroSlide(heroIdx + 1);
           }, 5500);
+          resetHeroProgress(true);
         }
 
         function stopHeroAuto() {
@@ -1083,6 +1127,7 @@
             window.clearInterval(heroTimer);
             heroTimer = null;
           }
+          resetHeroProgress(false);
         }
 
         function restartHeroAuto() {
@@ -1222,6 +1267,64 @@
             if (tScrollTimer) window.clearTimeout(tScrollTimer);
             tScrollTimer = window.setTimeout(syncDots, 60);
           }, { passive: true });
+
+          /* Auto-slide halus saat karosel terlihat di layar, jeda otomatis saat disentuh/hover */
+          var autoTimer = null;
+          var isTrackVisible = false;
+          var isUserPaused = false;
+
+          function canAutoSlide() {
+            return !reduceMotionInit && isTrackVisible && !isUserPaused && track.scrollWidth > track.clientWidth + 16 && getVisibleItems().length > 1;
+          }
+
+          function startTrackAuto() {
+            if (autoTimer || !canAutoSlide()) return;
+            autoTimer = window.setInterval(function () {
+              if (!canAutoSlide()) return;
+              var items = getVisibleItems();
+              var step = getStepWidth(items);
+              if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 12) {
+                track.scrollTo({ left: 0, behavior: "smooth" });
+              } else {
+                track.scrollBy({ left: step, behavior: "smooth" });
+              }
+            }, 4800);
+          }
+
+          function stopTrackAuto() {
+            if (autoTimer) {
+              window.clearInterval(autoTimer);
+              autoTimer = null;
+            }
+          }
+
+          function pauseTemporarily() {
+            isUserPaused = true;
+            stopTrackAuto();
+            window.setTimeout(function () {
+              isUserPaused = false;
+              startTrackAuto();
+            }, 6500);
+          }
+
+          track.addEventListener("mouseenter", function () { isUserPaused = true; stopTrackAuto(); });
+          track.addEventListener("mouseleave", function () { isUserPaused = false; startTrackAuto(); });
+          track.addEventListener("touchstart", function () { isUserPaused = true; stopTrackAuto(); }, { passive: true });
+          track.addEventListener("touchend", pauseTemporarily, { passive: true });
+          nav.addEventListener("click", pauseTemporarily);
+
+          if ("IntersectionObserver" in window) {
+            var trackObs = new IntersectionObserver(function (entries) {
+              for (var e = 0; e < entries.length; e++) {
+                isTrackVisible = entries[e].isIntersecting;
+                if (isTrackVisible) { startTrackAuto(); } else { stopTrackAuto(); }
+              }
+            }, { threshold: 0.25 });
+            trackObs.observe(track);
+          } else {
+            isTrackVisible = true;
+            startTrackAuto();
+          }
 
           rebuildNav();
           trackRefreshers[trackId] = rebuildNav;
