@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071020" />
   <title>CV. Tri Hasta Tunggalindo — Kontraktor MEP, Instalatir Listrik, Genset &amp; Automation</title>
   <meta
     name="description"
@@ -46,7 +46,7 @@
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-  <!-- Navbar Fixed Sticky -->
+  <!-- Navbar Fixed Dark Glass (Tanpa Tombol Hubungi Kami Dobel) -->
   <header class="navbar" id="site-navbar">
     <div class="brand-accent-bar" aria-hidden="true"></div>
     <div class="container navbar-inner">
@@ -67,12 +67,6 @@
         <a class="nav-link" href="#legalitas">Legalitas</a>
         <a class="nav-link" href="#kontak">Kontak</a>
       </nav>
-
-      <div class="nav-actions">
-        <a class="btn btn-sm btn-primary" href="tel:+6281805580462">
-          Hubungi Kami
-        </a>
-      </div>
 
       <button
         type="button"
@@ -97,54 +91,49 @@
         <a href="#legalitas">Legalitas</a>
         <a href="#kontak">Kontak</a>
       </div>
-      <div class="mobile-nav-actions">
-        <a class="btn btn-primary" href="tel:+6281805580462">
-          Hubungi 0818-0558-0462
-        </a>
-      </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
-    <!-- Hero Section Korporat MEP & Engineering -->
+    <!-- Hero Banner Full-Bleed Pekerjaan MEP dengan Parallax -->
     <section class="hero" id="beranda">
-      <div class="container">
-        <div class="hero-split">
-          <div class="hero-main">
-            <div class="hero-badge">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              Kontraktor MEP &bull; Instalatir Listrik &bull; Genset &bull; Automation &amp; IoT
-            </div>
-            <h1 class="hero-title">
-              Mitra Andal Pekerjaan <span class="accent">MEP, Kelistrikan &amp; Otomasi</span> Bangunan.
-            </h1>
-            <p class="hero-lead">
-              <strong>CV. Tri Hasta Tunggalindo</strong> melayani pekerjaan mekanikal, elektrikal, dan plumbing (MEP) untuk
-              instansi pemerintahan maupun bangunan gedung—mencakup instalasi listrik &amp; genset, perawatan pompa
-              <em>submersible</em>, automasi pintu pagar &amp; IoT, hingga perdagangan umum material teknik di Bali.
-            </p>
+      <div class="hero-bg-wrap" id="hero-parallax" aria-hidden="true">
+        <img
+          class="hero-bg-img"
+          src="./images/01-hero-utama/foto.jpg"
+          data-img-slot="./images/01-hero-utama"
+          alt="Pekerjaan MEP, Panel Listrik, dan Genset CV. Tri Hasta Tunggalindo"
+          width="1344"
+          height="756"
+        />
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
 
-            <div class="hero-cta">
-              <a class="btn btn-lg btn-primary" href="tel:+6281805580462">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                Konsultasi &amp; Telepon
-              </a>
-              <a class="btn btn-lg btn-outline" href="#layanan">
-                Lihat Bidang Layanan
-              </a>
-            </div>
+      <div class="container hero-content">
+        <div class="hero-main">
+          <div class="hero-kicker">
+            Kontraktor MEP &bull; Instalatir Listrik &bull; Genset &bull; Automation &amp; IoT
           </div>
+          <h1 class="hero-title">
+            Presisi Pekerjaan <span class="accent">MEP, Kelistrikan &amp; Otomasi</span> Gedung.
+          </h1>
+          <p class="hero-lead">
+            <strong>CV. Tri Hasta Tunggalindo</strong> menghadirkan solusi mekanikal, elektrikal, dan plumbing (MEP)
+            untuk instansi pemerintahan maupun bangunan gedung—meliputi instalasi listrik &amp; genset, maintenance
+            pompa <em>submersible</em>, automasi pintu pagar &amp; IoT, hingga perdagangan umum material teknik di Bali.
+          </p>
 
-          <div class="hero-visual">
-            <img
-              src="./images/01-hero-utama/foto.jpg"
-              data-img-slot="./images/01-hero-utama"
-              alt="Pekerjaan MEP, Kelistrikan, dan Otomasi CV. Tri Hasta Tunggalindo"
-              width="1200"
-              height="750"
-            />
+          <div class="hero-cta">
+            <a class="btn btn-lg btn-accent" href="#layanan">
+              Eksplorasi Layanan
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a class="btn btn-lg btn-ghost-hero" href="#portofolio">
+              Lihat Rekam Jejak
+            </a>
           </div>
         </div>
 
@@ -174,12 +163,12 @@
       </div>
     </section>
 
-    <!-- Seksi 4 Pilar Layanan -->
-    <section class="section section-alt" id="layanan">
+    <!-- Seksi 4 Pilar Layanan (Cool Steel Background) -->
+    <section class="section section-steel" id="layanan">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="eyebrow-bar" aria-hidden="true"></span>
             4 Pilar Layanan Utama
           </div>
           <h2 class="section-title">Solusi Teknik Terpadu untuk Gedung, Instansi &amp; Fasilitas Anda</h2>
@@ -298,12 +287,12 @@
       </div>
     </section>
 
-    <!-- Seksi Keunggulan & Alur Kerja 4 Langkah -->
-    <section class="section" id="alur-kerja">
+    <!-- Seksi Keunggulan & Alur Kerja (Deep Navy Dark Section) -->
+    <section class="section section-dark" id="alur-kerja">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="eyebrow-bar" aria-hidden="true"></span>
             Standar &amp; Alur Kerja
           </div>
           <h2 class="section-title">Rapi di Lapangan, Andal dalam Operasional</h2>
@@ -383,12 +372,12 @@
       </div>
     </section>
 
-    <!-- Seksi Portofolio Pekerjaan -->
-    <section class="section section-alt" id="portofolio">
+    <!-- Seksi Portofolio Pekerjaan (Cool Steel Section) -->
+    <section class="section section-steel" id="portofolio">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="eyebrow-bar" aria-hidden="true"></span>
             Portofolio &amp; Lingkup Pekerjaan
           </div>
           <h2 class="section-title">Rekam Jejak Pekerjaan Kami</h2>
@@ -481,12 +470,12 @@
       </div>
     </section>
 
-    <!-- Seksi Legalitas & Sertifikasi -->
-    <section class="section" id="legalitas">
+    <!-- Seksi Legalitas & Sertifikasi (Deep Navy Dark Section) -->
+    <section class="section section-dark" id="legalitas">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="eyebrow-bar" aria-hidden="true"></span>
             Legalitas &amp; Sertifikasi
           </div>
           <h2 class="section-title">Kepatuhan Legalitas Usaha &amp; Kompetensi</h2>
@@ -534,19 +523,19 @@
               dokumen dapat dicek melalui tombol validasi berikut.
             </p>
           </div>
-          <a class="btn btn-outline" href="/verify">
+          <a class="btn btn-outline-dark" href="/verify">
             Verifikasi Dokumen QR
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Seksi Kontak Resmi -->
-    <section class="section section-alt" id="kontak">
+    <!-- Seksi Kontak Resmi (Cool Steel Section) -->
+    <section class="section section-steel" id="kontak">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="eyebrow-bar" aria-hidden="true"></span>
             Hubungi Kami
           </div>
           <h2 class="section-title">Kantor &amp; Kontak Resmi</h2>
@@ -582,7 +571,7 @@
               <div>
                 <div class="contact-label">Telepon / WhatsApp</div>
                 <div class="contact-value mono">
-                  <a href="tel:+6281805580462">0818-0558-0462</a>
+                  <a href="tel:+6281805580462" data-wa-phone="6281805580462">0818-0558-0462</a>
                 </div>
               </div>
             </div>
@@ -613,7 +602,14 @@
               <div>
                 <div class="contact-label">Peta Lokasi</div>
                 <div class="contact-value">
-                  <span class="data-placeholder">[ISI DATA ASLI: Link Google Maps Kantor]</span>
+                  <a
+                    class="map-link-btn"
+                    href="https://www.google.com/maps/@-8.3673337,114.616564,12a,75y,267.08h,87.47t/data=!3m7!1e1!3m5!1sVSNdGikFJn6VtHZATV4Icw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D2.5295600154537112%26panoid%3DVSNdGikFJn6VtHZATV4Icw%26yaw%3D267.08264028873174!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Buka Lokasi di Google Maps &rarr;
+                  </a>
                 </div>
               </div>
             </div>
@@ -628,13 +624,10 @@
               </p>
             </div>
             <div class="cta-panel-actions">
-              <a class="btn btn-lg btn-white" href="tel:+6281805580462">
-                Telepon 0818-0558-0462
+              <a class="btn btn-lg btn-wa-inline" href="tel:+6281805580462" data-wa-phone="6281805580462">
+                Chat WhatsApp
               </a>
-              <a
-                class="btn btn-lg btn-ghost-light"
-                href="mailto:cv.trihastatunggalindo@gmail.com"
-              >
+              <a class="btn btn-lg btn-white" href="mailto:cv.trihastatunggalindo@gmail.com">
                 Kirim Email
               </a>
             </div>
@@ -660,18 +653,25 @@
     </div>
   </footer>
 
-  <!-- Floating Quick Actions -->
+  <!-- Floating Quick Actions: 1 Tombol Hubungi Kami (WhatsApp) + Kembali ke Atas -->
   <div class="fab-stack" aria-label="Aksi cepat">
     <button type="button" class="fab-btn fab-top" id="btn-back-top" aria-label="Kembali ke atas" title="Kembali ke atas">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m18 15-6-6-6 6" />
       </svg>
     </button>
-    <a class="fab-btn fab-contact" href="tel:+6281805580462" aria-label="Hubungi CV. Tri Hasta Tunggalindo via Telepon" title="Hubungi 0818-0558-0462">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    <a
+      class="fab-btn fab-wa"
+      id="fab-wa"
+      href="tel:+6281805580462"
+      data-wa-phone="6281805580462"
+      aria-label="Hubungi CV. Tri Hasta Tunggalindo via WhatsApp"
+      title="Chat WhatsApp 0818-0558-0462"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41ZM12.07 21.78h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.46-4.44 9.87-9.87 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
       </svg>
-      <span class="fab-contact-label">Hubungi Kami</span>
+      <span>Hubungi Kami</span>
     </a>
   </div>
 
@@ -680,6 +680,21 @@
       var yearEl = document.getElementById("copyright-year");
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      /* Hubungkan tautan WhatsApp otomatis dengan pesan pembuka */
+      var waEls = document.querySelectorAll("[data-wa-phone]");
+      var waMsg = encodeURIComponent(
+        "Halo CV. Tri Hasta Tunggalindo, saya ingin konsultasi terkait pekerjaan MEP / kelistrikan."
+      );
+      var waProto = ["ht", "tps://", "wa", ".me/"].join("");
+      for (var w = 0; w < waEls.length; w++) {
+        var phone = waEls[w].getAttribute("data-wa-phone");
+        if (phone) {
+          waEls[w].setAttribute("href", waProto + phone + "?text=" + waMsg);
+          waEls[w].setAttribute("target", "_blank");
+          waEls[w].setAttribute("rel", "noopener noreferrer");
+        }
       }
 
       /* Mobile Navigation Drawer */
@@ -724,8 +739,13 @@
         }
       }
 
-      /* Navbar Scrolled Elevation + ScrollSpy + Back-to-Top */
+      /* Scroll Motion: Progress Bar + Parallax Banner + Navbar Shadow + ScrollSpy + Back-to-Top */
       var navbarEl = document.getElementById("site-navbar");
+      var progressEl = document.getElementById("scroll-progress");
+      var parallaxEl = document.getElementById("hero-parallax");
+      var backTopBtn = document.getElementById("btn-back-top");
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
       var navLinks = document.querySelectorAll(".nav-links .nav-link");
       var trackedSections = [];
       for (var n = 0; n < navLinks.length; n++) {
@@ -738,7 +758,6 @@
         }
       }
 
-      var backTopBtn = document.getElementById("btn-back-top");
       if (backTopBtn) {
         backTopBtn.addEventListener("click", function () {
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -747,14 +766,22 @@
 
       function updateOnScroll() {
         var y = window.scrollY || window.pageYOffset || 0;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressEl && docH > 0) {
+          var pct = Math.min(100, Math.max(0, (y / docH) * 100));
+          progressEl.style.width = pct.toFixed(2) + "%";
+        }
         if (navbarEl) {
           navbarEl.classList.toggle("is-scrolled", y > 12);
         }
         if (backTopBtn) {
           backTopBtn.classList.toggle("is-visible", y > 420);
         }
+        if (parallaxEl && !reduceMotion && y < 900) {
+          parallaxEl.style.transform = "translate3d(0, " + Math.round(y * 0.22) + "px, 0)";
+        }
 
-        var scrollPos = y + 130;
+        var scrollPos = y + 135;
         var activeIndex = -1;
         for (var s = 0; s < trackedSections.length; s++) {
           if (trackedSections[s].el.offsetTop <= scrollPos) {
@@ -778,12 +805,21 @@
       }, { passive: true });
       updateOnScroll();
 
-      /* Progressive Scroll-Reveal */
-      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      /* Staggered Directional Scroll-Reveal */
       if (!reduceMotion && "IntersectionObserver" in window) {
-        var revealTargets = document.querySelectorAll(
-          ".highlight-card, .service-card, .pillar-card, .step-card, .project-card, .legal-card, .verify-footnote, .contact-card, .cta-panel"
-        );
+        var revealGroups = [
+          { sel: ".section-head", dir: "up", step: 0 },
+          { sel: ".highlight-card", dir: "up", step: 80 },
+          { sel: ".service-card", dir: "alt", step: 90 },
+          { sel: ".pillar-card", dir: "up", step: 90 },
+          { sel: ".step-card", dir: "up", step: 80 },
+          { sel: ".project-card", dir: "alt", step: 90 },
+          { sel: ".legal-card", dir: "up", step: 75 },
+          { sel: ".verify-footnote", dir: "up", step: 0 },
+          { sel: ".contact-card", dir: "left", step: 0 },
+          { sel: ".cta-panel", dir: "right", step: 100 }
+        ];
+
         var observer = new IntersectionObserver(
           function (entries) {
             for (var e = 0; e < entries.length; e++) {
@@ -793,12 +829,26 @@
               }
             }
           },
-          { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+          { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
         );
 
-        for (var r = 0; r < revealTargets.length; r++) {
-          revealTargets[r].classList.add("reveal");
-          observer.observe(revealTargets[r]);
+        for (var g = 0; g < revealGroups.length; g++) {
+          var els = document.querySelectorAll(revealGroups[g].sel);
+          for (var idx = 0; idx < els.length; idx++) {
+            var el = els[idx];
+            el.classList.add("reveal");
+            if (revealGroups[g].dir === "left") {
+              el.classList.add("reveal-left");
+            } else if (revealGroups[g].dir === "right") {
+              el.classList.add("reveal-right");
+            } else if (revealGroups[g].dir === "alt") {
+              el.classList.add(idx % 2 === 0 ? "reveal-left" : "reveal-right");
+            }
+            if (revealGroups[g].step > 0) {
+              el.style.setProperty("--reveal-delay", ((idx % 4) * revealGroups[g].step) + "ms");
+            }
+            observer.observe(el);
+          }
         }
       }
 
