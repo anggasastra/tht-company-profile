@@ -31,6 +31,7 @@
   />
   <meta name="twitter:image" content="./assets/og-tht.png" />
   <link rel="icon" type="image/png" href="./assets/logo-tht.png" />
+  <link rel="preload" as="image" href="./images/01-hero-utama/foto.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="./styles/theme.css" />
   <script>
     /* Guard kompatibilitas: alihkan otomatis jika URL membawa parameter QR (?id=, ?z=, ?d=, atau #id=) */
@@ -138,18 +139,18 @@
             </button>
           </div>
 
-          <div class="hero-stats" aria-label="Pilar Utama Perusahaan">
+          <div class="hero-stats" aria-label="Ringkasan Pengalaman Perusahaan">
             <div class="hero-stat-box">
-              <div class="hero-stat-val">MEP Instansi</div>
-              <div class="hero-stat-lbl">Rekanan Dishub &amp; DLH Jembrana</div>
+              <div class="hero-stat-val" data-count-to="10" data-count-suffix="+">10+</div>
+              <div class="hero-stat-lbl">Tahun Pengalaman</div>
             </div>
             <div class="hero-stat-box">
-              <div class="hero-stat-val">Genset &amp; IoT</div>
-              <div class="hero-stat-lbl">Gedung &amp; Automasi Pagar</div>
+              <div class="hero-stat-val" data-count-to="50" data-count-suffix="+">50+</div>
+              <div class="hero-stat-lbl">Proyek Dikerjakan</div>
             </div>
             <div class="hero-stat-box">
-              <div class="hero-stat-val">PUIL &amp; SNI</div>
-              <div class="hero-stat-lbl">Standar K3 Kelistrikan</div>
+              <div class="hero-stat-val" data-count-to="100" data-count-suffix="+">100+</div>
+              <div class="hero-stat-lbl">Pelanggan Puas</div>
             </div>
           </div>
         </div>
@@ -161,8 +162,10 @@
           src="./images/01-hero-utama/foto.jpg"
           data-img-slot="./images/01-hero-utama"
           alt="Pekerjaan MEP, Panel Listrik, dan Genset CV. Tri Hasta Tunggalindo"
-          width="1344"
-          height="756"
+          width="1280"
+          height="720"
+          fetchpriority="high"
+          decoding="async"
         />
       </div>
     </section>
@@ -178,7 +181,7 @@
         <div class="services-row">
           <article class="service-card" data-lightbox-card>
             <div class="service-media">
-              <img src="./images/02-layanan-mep/foto.jpg" data-img-slot="./images/02-layanan-mep" alt="Kontraktor MEP dan Utilitas Gedung" width="1200" height="750" loading="lazy" />
+              <img src="./images/02-layanan-mep/foto.jpg" data-img-slot="./images/02-layanan-mep" alt="Kontraktor MEP dan Utilitas Gedung" width="960" height="540" loading="lazy" decoding="async" />
             </div>
             <div class="service-body">
               <h3 class="service-title">Kontraktor MEP &amp; Utilitas Gedung</h3>
@@ -195,7 +198,7 @@
 
           <article class="service-card" data-lightbox-card>
             <div class="service-media">
-              <img src="./images/03-layanan-genset-listrik/foto.jpg" data-img-slot="./images/03-layanan-genset-listrik" alt="Instalasi Genset dan Sistem Kelistrikan Gedung" width="1200" height="750" loading="lazy" />
+              <img src="./images/03-layanan-genset-listrik/foto.jpg" data-img-slot="./images/03-layanan-genset-listrik" alt="Instalasi Genset dan Sistem Kelistrikan Gedung" width="960" height="540" loading="lazy" decoding="async" />
             </div>
             <div class="service-body">
               <h3 class="service-title">Genset &amp; Sistem Kelistrikan</h3>
@@ -212,7 +215,7 @@
 
           <article class="service-card" data-lightbox-card>
             <div class="service-media">
-              <img src="./images/04-layanan-automasi-iot/foto.jpg" data-img-slot="./images/04-layanan-automasi-iot" alt="Automasi Pintu Pagar dan Sistem IoT" width="1200" height="750" loading="lazy" />
+              <img src="./images/04-layanan-automasi-iot/foto.jpg" data-img-slot="./images/04-layanan-automasi-iot" alt="Automasi Pintu Pagar dan Sistem IoT" width="960" height="540" loading="lazy" decoding="async" />
             </div>
             <div class="service-body">
               <h3 class="service-title">Automasi Pintu Pagar &amp; IoT</h3>
@@ -229,7 +232,7 @@
 
           <article class="service-card" data-lightbox-card>
             <div class="service-media">
-              <img src="./images/05-layanan-pompa-maintenance/foto.jpg" data-img-slot="./images/05-layanan-pompa-maintenance" alt="Maintenance Pompa Submersible dan Perdagangan Umum" width="1200" height="750" loading="lazy" />
+              <img src="./images/05-layanan-pompa-maintenance/foto.jpg" data-img-slot="./images/05-layanan-pompa-maintenance" alt="Maintenance Pompa Submersible dan Perdagangan Umum" width="960" height="540" loading="lazy" decoding="async" />
             </div>
             <div class="service-body">
               <h3 class="service-title">Pompa Submersible &amp; Supply</h3>
@@ -365,7 +368,7 @@
         <div class="portfolio-grid" id="portfolio-grid">
           <article class="project-card" data-category="mep" data-lightbox-card>
             <div class="card-media">
-              <img src="./images/06-portofolio-mep-instansi/foto.jpg" data-img-slot="./images/06-portofolio-mep-instansi" alt="Pekerjaan MEP Instansi Pemerintah Kab. Jembrana" width="1200" height="750" loading="lazy" />
+              <img src="./images/06-portofolio-mep-instansi/foto.jpg" data-img-slot="./images/06-portofolio-mep-instansi" alt="Pekerjaan MEP Instansi Pemerintah Kab. Jembrana" width="960" height="540" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div class="project-head">
@@ -386,7 +389,7 @@
 
           <article class="project-card" data-category="listrik" data-lightbox-card>
             <div class="card-media">
-              <img src="./images/07-portofolio-genset-gedung/foto.jpg" data-img-slot="./images/07-portofolio-genset-gedung" alt="Instalasi Genset dan Sistem Kelistrikan Gedung" width="1200" height="750" loading="lazy" />
+              <img src="./images/07-portofolio-genset-gedung/foto.jpg" data-img-slot="./images/07-portofolio-genset-gedung" alt="Instalasi Genset dan Sistem Kelistrikan Gedung" width="960" height="540" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div class="project-head">
@@ -407,7 +410,7 @@
 
           <article class="project-card" data-category="automation" data-lightbox-card>
             <div class="card-media">
-              <img src="./images/08-portofolio-automasi-pagar/foto.jpg" data-img-slot="./images/08-portofolio-automasi-pagar" alt="Automasi Pintu Pagar dan Sistem IoT" width="1200" height="750" loading="lazy" />
+              <img src="./images/08-portofolio-automasi-pagar/foto.jpg" data-img-slot="./images/08-portofolio-automasi-pagar" alt="Automasi Pintu Pagar dan Sistem IoT" width="960" height="540" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div class="project-head">
@@ -428,7 +431,7 @@
 
           <article class="project-card" data-category="pompa" data-lightbox-card>
             <div class="card-media">
-              <img src="./images/09-portofolio-pompa-submersible/foto.jpg" data-img-slot="./images/09-portofolio-pompa-submersible" alt="Maintenance dan Perbaikan Pompa Submersible" width="1200" height="750" loading="lazy" />
+              <img src="./images/09-portofolio-pompa-submersible/foto.jpg" data-img-slot="./images/09-portofolio-pompa-submersible" alt="Maintenance dan Perbaikan Pompa Submersible" width="960" height="540" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <div class="project-head">
@@ -686,6 +689,34 @@
       var yearEl = document.getElementById("copyright-year");
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      /* Animasi Angka Bergerak (Count-Up) di Hero Stats */
+      var reduceMotionInit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var statEls = document.querySelectorAll("[data-count-to]");
+      if (!reduceMotionInit && statEls.length) {
+        for (var st = 0; st < statEls.length; st++) {
+          (function (el, idx) {
+            var target = parseInt(el.getAttribute("data-count-to") || "0", 10);
+            var suffix = el.getAttribute("data-count-suffix") || "";
+            if (!target || target <= 0) return;
+            var duration = 1100 + idx * 180;
+            var startTime = null;
+            el.textContent = "0" + suffix;
+            function step(ts) {
+              if (!startTime) startTime = ts;
+              var progress = Math.min(1, (ts - startTime) / duration);
+              var eased = 1 - Math.pow(1 - progress, 3);
+              el.textContent = Math.round(eased * target) + suffix;
+              if (progress < 1) {
+                window.requestAnimationFrame(step);
+              } else {
+                el.textContent = target + suffix;
+              }
+            }
+            window.requestAnimationFrame(step);
+          })(statEls[st], st);
+        }
       }
 
       /* Hubungkan tautan WhatsApp otomatis dengan pesan pembuka */
