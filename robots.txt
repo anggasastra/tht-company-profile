@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://trihastatunggalindo.vercel.app/sitemap.xml
