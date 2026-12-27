@@ -1,0 +1,25 @@
+PANDUAN GANTI FOTO — CV. TRI HASTA TUNGGALINDO
+==============================================
+
+Setiap 1 folder di dalam "images/" mewakili 1 posisi gambar di website.
+Anda TIDAK perlu mengedit kode HTML/CSS untuk mengganti foto.
+
+CARA MENGGANTI FOTO:
+1. Buka folder posisi gambar yang ingin diganti (lihat daftar di bawah).
+2. Ganti/timpa file "foto.jpg" dengan foto asli Anda (nama file harus "foto.jpg",
+   atau jika pakai PNG/WebP, hapus "foto.jpg" lalu simpan sebagai "foto.png" atau "foto.webp").
+3. Lakukan git add, commit, dan push ke GitHub — Vercel otomatis memperbarui tampilan website.
+
+REKOMENDASI RASIO:
+- Disarankan foto landscape (horizontal) rasio 16:10 atau 16:9 (misal 1200x750 px) agar tidak terpotong.
+
+DAFTAR 9 POSISI FOLDER GAMBAR:
+- 01-hero-utama/                    -> Gambar utama di bagian atas (Hero)
+- 02-layanan-mep/                   -> Gambar kartu Layanan 01 (Kontraktor MEP & Utilitas Gedung)
+- 03-layanan-genset-listrik/        -> Gambar kartu Layanan 02 (Instalatir Listrik & Instalasi Genset)
+- 04-layanan-automasi-iot/          -> Gambar kartu Layanan 03 (Automation, Pintu Pagar & IoT)
+- 05-layanan-pompa-maintenance/     -> Gambar kartu Layanan 04 (Maintenance Pompa & Perdagangan Umum)
+- 06-portofolio-mep-instansi/       -> Foto Portofolio 01 (Rekanan MEP Dishub & DLH Kab. Jembrana)
+- 07-portofolio-genset-gedung/      -> Foto Portofolio 02 (Instalasi Genset & Kelistrikan Gedung)
+- 08-portofolio-automasi-pagar/     -> Foto Portofolio 03 (Automasi Pintu Pagar & Sistem IoT)
+- 09-portofolio-pompa-submersible/  -> Foto Portofolio 04 (Maintenance & Perbaikan Pompa Submersible)
