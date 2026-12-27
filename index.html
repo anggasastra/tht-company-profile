@@ -109,7 +109,7 @@
         <a class="nav-link" href="#layanan">Layanan</a>
         <a class="nav-link" href="#alur-kerja">Keunggulan</a>
         <a class="nav-link" href="#legalitas">Legalitas</a>
-        <a class="nav-link" href="/docs/Company-Profile-CV-Tri-Hasta-Tunggalindo.pdf" download="Company-Profile-CV-Tri-Hasta-Tunggalindo.pdf" target="_blank" rel="noopener" data-download-pdf>Unduh</a>
+        <button type="button" class="nav-link" data-print-pdf>Unduh</button>
         <a class="nav-link" href="#kontak">Kontak</a>
       </nav>
 
@@ -133,7 +133,7 @@
         <a href="#layanan">Layanan</a>
         <a href="#alur-kerja">Keunggulan</a>
         <a href="#legalitas">Legalitas</a>
-        <a href="/docs/Company-Profile-CV-Tri-Hasta-Tunggalindo.pdf" download="Company-Profile-CV-Tri-Hasta-Tunggalindo.pdf" target="_blank" rel="noopener" data-download-pdf>Unduh</a>
+        <button type="button" data-print-pdf>Unduh</button>
         <a href="#kontak">Kontak</a>
       </div>
     </div>
@@ -731,9 +731,9 @@
             </p>
           </div>
           <div class="legal-actions">
-            <a class="btn btn-accent" id="btn-download-pdf" href="/docs/Company-Profile-CV-Tri-Hasta-Tunggalindo.pdf" download="Company-Profile-CV-Tri-Hasta-Tunggalindo.pdf" target="_blank" rel="noopener" data-download-pdf>
+            <button type="button" class="btn btn-accent" id="btn-download-pdf" data-print-pdf>
               Unduh Profil (PDF)
-            </a>
+            </button>
             <a class="btn btn-outline-light" href="/verify">
               Verifikasi Dokumen QR
             </a>
@@ -991,6 +991,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Template Brosur 5 Halaman A4 Dinamis (Hanya Muncul Saat Cetak / Save as PDF) -->
+  <div id="print-brochure" class="print-brochure" aria-hidden="true"></div>
 
   <script>
     (function () {
@@ -1463,14 +1466,297 @@
         }
       }
 
-      /* Tutup menu mobile saat tombol Unduh Company Profile (PDF) diklik */
-      var pdfLinks = document.querySelectorAll("[data-download-pdf]");
-      for (var p = 0; p < pdfLinks.length; p++) {
-        pdfLinks[p].addEventListener("click", function () {
+      /* Brosur Cetak 5 Halaman A4 Dinamis — Otomatis Sinkron dengan Foto & Data Live Website */
+      var brochureRoot = document.getElementById("print-brochure");
+      var originalDocTitle = document.title;
+
+      function escHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function cleanText(el) {
+        return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+      }
+
+      function imgSrcOf(el, fallback) {
+        if (!el) return fallback || "";
+        return el.currentSrc || el.getAttribute("src") || fallback || "";
+      }
+
+      function buildPrintBrochure() {
+        if (!brochureRoot) return;
+
+        var logoSrc = imgSrcOf(document.querySelector(".footer-brand-lockup img, .brand img"), "./assets/logo-tht.png");
+        var heroImgSrc = imgSrcOf(document.querySelector("#hero-carousel .hero-slide img"), "./images/01-hero-utama/foto.jpg");
+        var heroLeadText = cleanText(document.querySelector(".hero-lead"));
+        var footerDescEl = document.querySelector(".footer-company-desc");
+        var aboutHtml = heroLeadText
+          ? "<strong>CV. Tri Hasta Tunggalindo</strong> " + escHtml(heroLeadText.replace(/^CV\.\s*Tri Hasta Tunggalindo\s*/i, ""))
+          : escHtml(cleanText(footerDescEl));
+
+        var phoneLink = document.querySelector(".footer-contact-list a[href^='tel:']");
+        var phoneDisplay = cleanText(phoneLink).replace(/^\(\+62\)\s*/, "0") || "0818-0558-0462";
+        var emailLink = document.querySelector(".footer-contact-list a[href^='mailto:']");
+        var emailDisplay = cleanText(emailLink) || "cv.trihastatunggalindo@gmail.com";
+        var contactRows = document.querySelectorAll(".footer-contact-list .footer-contact-row");
+        var addressDisplay = contactRows.length >= 3
+          ? cleanText(contactRows[2].querySelector("div"))
+          : "Jl. Danau Toba No. 29 Terusan, Kel. Lelateng, Kec. Negara, Kab. Jembrana, Bali 82214";
+        var hoursDisplay = "Senin – Sabtu, 08.00 – 17.00 WITA";
+        var officeRows = document.querySelectorAll("#lokasi .office-row");
+        for (var or = 0; or < officeRows.length; or++) {
+          if (/Jam Operasional/i.test(cleanText(officeRows[or].querySelector(".office-row-label")))) {
+            hoursDisplay = cleanText(officeRows[or].querySelector(".office-row-val")).replace(/\s*•\s*/g, ", ");
+          }
+        }
+        var webHost = (window.location && window.location.hostname && !/^(localhost|127\.0\.0\.1|)$/i.test(window.location.hostname))
+          ? window.location.hostname
+          : "trihastatunggalindo.vercel.app";
+
+        /* Statistik Hero (ambil angka akhir dari data-count-to agar tidak tertangkap 0 saat animasi) */
+        var statBoxes = document.querySelectorAll(".hero-stats .hero-stat-box");
+        var statsHtml = "";
+        for (var s = 0; s < statBoxes.length; s++) {
+          var vEl = statBoxes[s].querySelector(".hero-stat-val");
+          var lEl = statBoxes[s].querySelector(".hero-stat-lbl");
+          var countTarget = vEl ? vEl.getAttribute("data-count-to") : "";
+          var countSuffix = vEl ? (vEl.getAttribute("data-count-suffix") || "") : "";
+          var vText = countTarget ? (countTarget + countSuffix) : cleanText(vEl);
+          statsHtml += '<div class="pb-cover-stat"><div class="pb-cover-stat-val">' + escHtml(vText) + '</div><div class="pb-cover-stat-lbl">' + escHtml(cleanText(lEl)) + "</div></div>";
+        }
+
+        /* Layanan Utama (Halaman 2) */
+        var serviceCards = document.querySelectorAll("#layanan .service-card");
+        var servicesHtml = "";
+        for (var sv = 0; sv < serviceCards.length && sv < 4; sv++) {
+          var svNum = "0" + (sv + 1);
+          var svImg = imgSrcOf(serviceCards[sv].querySelector(".service-media img"));
+          var svTitle = cleanText(serviceCards[sv].querySelector(".service-title"));
+          var svDesc = cleanText(serviceCards[sv].querySelector(".service-desc"));
+          servicesHtml +=
+            '<div class="pb-media-card">' +
+              '<div class="pb-media-card-img"><img src="' + escHtml(svImg) + '" alt="' + escHtml(svTitle) + '" loading="eager" /></div>' +
+              '<h3 class="pb-service-head"><span class="pb-service-num">' + svNum + "</span>" + escHtml(svTitle) + "</h3>" +
+              '<p class="pb-card-desc">' + escHtml(svDesc) + "</p>" +
+            "</div>";
+        }
+
+        /* Sektor Dilayani (Halaman 3) */
+        var sectorCards = document.querySelectorAll("#sektor .sector-card");
+        var sectorsHtml = "";
+        for (var sc = 0; sc < sectorCards.length && sc < 4; sc++) {
+          var scTitle = cleanText(sectorCards[sc].querySelector(".sector-title"));
+          var scDesc = cleanText(sectorCards[sc].querySelector(".sector-desc"));
+          var scItems = sectorCards[sc].querySelectorAll(".sector-list li");
+          var scList = [];
+          for (var si = 0; si < scItems.length; si++) { scList.push(cleanText(scItems[si])); }
+          var scFull = scDesc + (scList.length ? " Meliputi: " + scList.join(", ") + "." : "");
+          sectorsHtml +=
+            '<div class="pb-sector-item">' +
+              '<div class="pb-sector-accent"></div>' +
+              '<h3 class="pb-sector-title">' + escHtml(scTitle) + "</h3>" +
+              '<p class="pb-card-desc">' + escHtml(scFull) + "</p>" +
+            "</div>";
+        }
+
+        /* Alur Kerja 4 Langkah (Halaman 3) */
+        var stepCards = document.querySelectorAll("#alur-kerja .step-card");
+        var stepsHtml = "";
+        for (var stp = 0; stp < stepCards.length && stp < 4; stp++) {
+          var stpNum = "0" + (stp + 1);
+          var stpTitle = cleanText(stepCards[stp].querySelector("h3"));
+          var stpDesc = cleanText(stepCards[stp].querySelector("p"));
+          stepsHtml +=
+            '<div>' +
+              '<div class="pb-wf-num">' + stpNum + "</div>" +
+              '<h4 class="pb-wf-title">' + escHtml(stpTitle) + "</h4>" +
+              '<p class="pb-wf-desc">' + escHtml(stpDesc) + "</p>" +
+            "</div>";
+        }
+
+        /* Tabel Referensi Material & Standar Teknis (Halaman 3) */
+        var matGroups = document.querySelectorAll("#alur-kerja .materials-grid > div");
+        var stdMap = ["IEC 60364-6 & K3 Listrik", "SNI & PUIL 2011", "Standar Utilitas Gedung", "Uji Fungsi & Keselamatan"];
+        var matRowsHtml = "";
+        for (var mg = 0; mg < matGroups.length; mg++) {
+          var mgCat = cleanText(matGroups[mg].querySelector(".material-group-label"));
+          var mgList = cleanText(matGroups[mg].querySelector(".material-group-list"));
+          var mgStd = stdMap[mg] || "SNI & PUIL 2011";
+          matRowsHtml +=
+            "<tr>" +
+              '<td class="pb-col-strong" style="width:24%">' + escHtml(mgCat) + "</td>" +
+              '<td style="width:52%">' + escHtml(mgList) + "</td>" +
+              '<td style="width:24%">' + escHtml(mgStd) + "</td>" +
+            "</tr>";
+        }
+
+        /* Portofolio Proyek (Halaman 4) */
+        var projectCards = document.querySelectorAll("#portofolio .project-card");
+        var portHtml = "";
+        for (var pr = 0; pr < projectCards.length && pr < 4; pr++) {
+          var prImg = imgSrcOf(projectCards[pr].querySelector(".card-media img"));
+          var prTag = cleanText(projectCards[pr].querySelector(".project-tag"));
+          var prTitle = cleanText(projectCards[pr].querySelector(".project-title"));
+          var prDesc = cleanText(projectCards[pr].querySelector(".project-desc"));
+          var prMeta = cleanText(projectCards[pr].querySelector(".project-meta span:first-child"));
+          portHtml +=
+            '<div class="pb-port-card">' +
+              '<div class="pb-port-img"><img src="' + escHtml(prImg) + '" alt="' + escHtml(prTitle) + '" loading="eager" /></div>' +
+              '<div class="pb-port-tag">' + escHtml(prTag) + "</div>" +
+              '<h3 class="pb-port-title">' + escHtml(prTitle) + "</h3>" +
+              '<p class="pb-card-desc">' + escHtml(prDesc) + "</p>" +
+              '<div class="pb-port-meta">' + escHtml(prMeta) + "</div>" +
+            "</div>";
+        }
+
+        /* Legalitas & Sertifikasi (Halaman 5) */
+        var legalCards = document.querySelectorAll("#legalitas .legal-card");
+        var legalRowsHtml = "";
+        for (var lg = 0; lg < legalCards.length; lg++) {
+          var lgTitle = cleanText(legalCards[lg].querySelector(".legal-title"));
+          var lgStatus = cleanText(legalCards[lg].querySelector(".legal-status-pill"));
+          var lgDesc = cleanText(legalCards[lg].querySelector(".legal-desc"));
+          legalRowsHtml +=
+            "<tr>" +
+              '<td class="pb-col-strong" style="width:26%">' + escHtml(lgTitle) + "</td>" +
+              '<td class="pb-col-strong" style="width:28%">' + escHtml(lgStatus) + "</td>" +
+              '<td style="width:46%">' + escHtml(lgDesc) + "</td>" +
+            "</tr>";
+        }
+
+        var runningHeader = '<div class="pb-header"><div class="pb-header-brand">CV. TRI HASTA TUNGGALINDO</div><div class="pb-header-doc">COMPANY PROFILE</div></div>';
+        function runningFooter(num) {
+          return '<div class="pb-footer"><div>Negara, Jembrana, Bali &bull; ' + escHtml(phoneDisplay) + ' &bull; ' + escHtml(webHost) + '</div><div class="pb-footer-page">' + num + ' / 5</div></div>';
+        }
+
+        brochureRoot.innerHTML =
+          /* HALAMAN 1: COVER */
+          '<section class="pb-page pb-cover">' +
+            '<div class="pb-cover-ribbon-line"></div>' +
+            '<div class="pb-cover-ribbon"></div>' +
+            '<div class="pb-cover-top">' +
+              '<div class="pb-cover-logo"><img src="' + escHtml(logoSrc) + '" alt="Logo CV. Tri Hasta Tunggalindo" loading="eager" /></div>' +
+              '<div><div class="pb-cover-brand-name">CV. TRI HASTA TUNGGALINDO</div><div class="pb-cover-brand-sub">MEP, ELECTRICAL CONTRACTOR &amp; GENERAL TRADING</div></div>' +
+            '</div>' +
+            '<div class="pb-cover-hero">' +
+              '<div class="pb-cover-eyebrow">PROFIL PERUSAHAAN RESMI</div>' +
+              '<h1 class="pb-cover-title">COMPANY<br />PROFILE</h1>' +
+              '<p class="pb-cover-lead">Kontraktor MEP, Instalatir Listrik, Instalasi Genset Gedung, Automasi Pintu Pagar, Maintenance Pompa Submersible, serta Perdagangan Umum &amp; Pengadaan Instansi.</p>' +
+            '</div>' +
+            '<div class="pb-cover-photo-wrap"><img src="' + escHtml(heroImgSrc) + '" alt="Sorotan Proyek CV. Tri Hasta Tunggalindo" loading="eager" /></div>' +
+            '<div class="pb-cover-stats">' + statsHtml + '</div>' +
+            '<div class="pb-cover-foot">' +
+              '<div><strong>Negara, Kab. Jembrana &mdash; Bali</strong> &bull; Melayani Seluruh Wilayah Bali</div>' +
+              '<div><strong>WA / Telp:</strong> ' + escHtml(phoneDisplay) + '</div>' +
+            '</div>' +
+          '</section>' +
+
+          /* HALAMAN 2: PROFIL SINGKAT & LAYANAN UTAMA */
+          '<section class="pb-page pb-inner">' +
+            runningHeader +
+            '<div class="pb-body">' +
+              '<div class="pb-sec-eyebrow">01 &mdash; TENTANG &amp; KEAHLIAN INTI</div>' +
+              '<h2 class="pb-sec-title">Profil Singkat &amp; Layanan Utama</h2>' +
+              '<div class="pb-sec-rule"></div>' +
+              '<div class="pb-intro-quote">' + aboutHtml + '</div>' +
+              '<div class="pb-grid-2x2">' + servicesHtml + '</div>' +
+            '</div>' +
+            runningFooter(2) +
+          '</section>' +
+
+          /* HALAMAN 3: SEKTOR, ALUR KERJA & STANDAR TEKNIS */
+          '<section class="pb-page pb-inner">' +
+            runningHeader +
+            '<div class="pb-body">' +
+              '<div class="pb-sec-eyebrow">02 &mdash; SEKTOR &amp; METODOLOGI</div>' +
+              '<h2 class="pb-sec-title">Sektor Dilayani, Alur Kerja &amp; Standar Teknis</h2>' +
+              '<div class="pb-sec-rule"></div>' +
+              '<div class="pb-sector-grid">' + sectorsHtml + '</div>' +
+              '<div class="pb-workflow-band">' + stepsHtml + '</div>' +
+              '<h3 class="pb-subhead">Referensi Material &amp; Standar Teknis</h3>' +
+              '<table class="pb-table"><thead><tr><th>Kategori</th><th>Referensi Merek Proyek</th><th>Acuan Standar</th></tr></thead><tbody>' + matRowsHtml + '</tbody></table>' +
+            '</div>' +
+            runningFooter(3) +
+          '</section>' +
+
+          /* HALAMAN 4: PORTOFOLIO & LINGKUP PENANGANAN PROYEK */
+          '<section class="pb-page pb-inner">' +
+            runningHeader +
+            '<div class="pb-body">' +
+              '<div class="pb-sec-eyebrow">03 &mdash; REKAM JEJAK PEKERJAAN</div>' +
+              '<h2 class="pb-sec-title">Portofolio &amp; Lingkup Penanganan Proyek</h2>' +
+              '<div class="pb-sec-rule"></div>' +
+              '<div class="pb-grid-2x2">' + portHtml + '</div>' +
+            '</div>' +
+            runningFooter(4) +
+          '</section>' +
+
+          /* HALAMAN 5: LEGALITAS & HUBUNGI KAMI */
+          '<section class="pb-page pb-inner">' +
+            runningHeader +
+            '<div class="pb-body">' +
+              '<div class="pb-sec-eyebrow">04 &mdash; LEGALITAS &amp; INFORMASI KONTAK</div>' +
+              '<h2 class="pb-sec-title">Kepatuhan Legalitas Usaha &amp; Hubungi Kami</h2>' +
+              '<div class="pb-sec-rule"></div>' +
+              '<table class="pb-table"><thead><tr><th>Dokumen Legalitas</th><th>Status Kepatuhan</th><th>Keterangan</th></tr></thead><tbody>' + legalRowsHtml + '</tbody></table>' +
+              '<div class="pb-qr-note"><strong>Verifikasi Digital Berita Acara Uji Megger:</strong> Setiap laporan hasil pengujian tahanan isolasi CV. Tri Hasta Tunggalindo dilengkapi kode QR resmi yang dapat diverifikasi secara daring di <strong>' + escHtml(webHost) + '/verify</strong>.</div>' +
+              '<div class="pb-contact-card">' +
+                '<h3 class="pb-contact-title">CV. TRI HASTA TUNGGALINDO &mdash; Siap Mendukung Proyek &amp; Pengadaan Anda</h3>' +
+                '<p class="pb-contact-sub">Hubungi kami untuk penjadwalan survei lokasi, audit teknis, penyusunan RAB, maupun permintaan lampiran legalitas lengkap.</p>' +
+                '<div class="pb-contact-cols">' +
+                  '<div><div class="pb-contact-lbl">ALAMAT KANTOR &amp; OPERASIONAL</div><p class="pb-contact-text">' + escHtml(addressDisplay) + '<br />Jam Operasional: ' + escHtml(hoursDisplay) + '</p></div>' +
+                  '<div><div class="pb-contact-lbl">KONTAK RESMI &amp; PORTAL DIGITAL</div><p class="pb-contact-text">Telp / WA: <strong>' + escHtml(phoneDisplay) + '</strong><br />Email: ' + escHtml(emailDisplay) + '<br />Web: ' + escHtml(webHost) + '<br />Verifikasi QR: ' + escHtml(webHost) + '/verify</p></div>' +
+                '</div>' +
+              '</div>' +
+              '<p class="pb-footnote">Catatan: Angka pengalaman pada sampul bersifat ringkasan umum dan dapat disesuaikan bersama lampiran daftar pengalaman proyek resmi saat pengajuan penawaran.</p>' +
+            '</div>' +
+            runningFooter(5) +
+          '</section>';
+      }
+
+      function waitBrochureImages() {
+        if (!brochureRoot) return Promise.resolve();
+        var imgs = brochureRoot.querySelectorAll("img");
+        var tasks = [];
+        for (var i = 0; i < imgs.length; i++) {
+          (function (img) {
+            if (img.complete && img.naturalWidth > 0) return;
+            tasks.push(new Promise(function (resolve) {
+              var done = false;
+              function finish() { if (!done) { done = true; resolve(); } }
+              img.addEventListener("load", finish, { once: true });
+              img.addEventListener("error", finish, { once: true });
+              setTimeout(finish, 2500);
+            }));
+          })(imgs[i]);
+        }
+        return Promise.all(tasks);
+      }
+
+      window.addEventListener("beforeprint", function () {
+        buildPrintBrochure();
+        document.title = "Company-Profile-CV-Tri-Hasta-Tunggalindo";
+      });
+      window.addEventListener("afterprint", function () {
+        document.title = originalDocTitle;
+      });
+
+      var pdfButtons = document.querySelectorAll("[data-print-pdf]");
+      for (var p = 0; p < pdfButtons.length; p++) {
+        pdfButtons[p].addEventListener("click", function () {
           if (menu && toggle) {
             menu.classList.remove("is-open");
             toggle.setAttribute("aria-expanded", "false");
           }
+          buildPrintBrochure();
+          document.title = "Company-Profile-CV-Tri-Hasta-Tunggalindo";
+          waitBrochureImages().then(function () {
+            window.print();
+          });
         });
       }
 
