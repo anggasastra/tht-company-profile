@@ -1177,6 +1177,16 @@ a {
   scroll-snap-align: start;
 }
 
+.portfolio-grid.is-single {
+  justify-content: center;
+  overflow-x: visible;
+}
+
+.portfolio-grid.is-single .project-card {
+  flex: 0 1 680px;
+  max-width: 100%;
+}
+
 .project-card {
   background: var(--bg-white);
   border: 1px solid var(--border-light);
@@ -1929,7 +1939,6 @@ a {
    Print Brochure Template — 5 Halaman A4 (Executive Navy Cover + Minimalis)
    Sinkron Dinamis dengan Konten & Foto Live di index.html
    ========================================================================== */
-.print-letterhead,
 .print-brochure {
   display: none;
 }
@@ -2525,6 +2534,9 @@ a {
   }
   .portfolio-grid .project-card {
     flex: 0 0 86%;
+  }
+  .portfolio-grid.is-single .project-card {
+    flex: 1 1 100%;
   }
 }
 

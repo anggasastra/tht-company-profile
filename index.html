@@ -19,7 +19,7 @@
     content="Kontraktor MEP rekanan instansi &amp; gedung, instalasi listrik &amp; genset, automasi pintu pagar, maintenance pompa submersible, serta perdagangan umum di Jembrana, Bali."
   />
   <meta property="og:url" content="https://trihastatunggalindo.vercel.app/" />
-  <meta property="og:image" content="./assets/og-tht.png" />
+  <meta property="og:image" content="https://trihastatunggalindo.vercel.app/assets/og-tht.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="CV. Tri Hasta Tunggalindo — Kontraktor MEP, Instalatir Listrik &amp; Perdagangan Umum" />
@@ -29,8 +29,11 @@
     name="twitter:description"
     content="Kontraktor MEP, Instalatir Listrik, Instalasi Genset Gedung, Automasi Pintu Pagar, Maintenance Pompa Submersible &amp; Perdagangan Umum."
   />
-  <meta name="twitter:image" content="./assets/og-tht.png" />
+  <meta name="twitter:image" content="https://trihastatunggalindo.vercel.app/assets/og-tht.png" />
   <link rel="icon" type="image/png" href="./assets/logo-tht.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <link rel="preload" as="image" href="./images/01-hero-utama/foto.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="./styles/theme.css" />
   <script>
@@ -108,6 +111,7 @@
         <a class="nav-link" href="#beranda">Beranda</a>
         <a class="nav-link" href="#layanan">Layanan</a>
         <a class="nav-link" href="#alur-kerja">Keunggulan</a>
+        <a class="nav-link" href="#portofolio">Portofolio</a>
         <a class="nav-link" href="#legalitas">Legalitas</a>
         <button type="button" class="nav-link" data-print-pdf>Unduh</button>
         <a class="nav-link" href="#kontak">Kontak</a>
@@ -132,6 +136,7 @@
         <a href="#beranda">Beranda</a>
         <a href="#layanan">Layanan</a>
         <a href="#alur-kerja">Keunggulan</a>
+        <a href="#portofolio">Portofolio</a>
         <a href="#legalitas">Legalitas</a>
         <button type="button" data-print-pdf>Unduh</button>
         <a href="#kontak">Kontak</a>
@@ -141,16 +146,6 @@
   </header>
 
   <main id="main-content">
-    <!-- Kop Resmi Khusus Cetak / Unduh PDF -->
-    <div class="container print-letterhead">
-      <img src="./assets/logo-tht.png" alt="Logo CV. Tri Hasta Tunggalindo" width="54" height="54" />
-      <div>
-        <div class="print-letterhead-title">CV. TRI HASTA TUNGGALINDO</div>
-        <div class="print-letterhead-sub">
-          Kontraktor MEP, Instalatir Listrik, Automation &amp; Perdagangan Umum &bull; Jl. Danau Toba No. 29 Terusan, Lelateng, Negara, Jembrana, Bali 82214 &bull; Telp/WA: 0818-0558-0462
-        </div>
-      </div>
-    </div>
 
     <!-- Hero 50/50 Split-Screen — Persis Konsep 4 (Executive Navy Kiri | Foto MEP Kanan) -->
     <section class="hero-split" id="beranda">
@@ -573,7 +568,7 @@
           </p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter kategori pekerjaan">
+        <div class="filter-bar" role="group" aria-label="Filter kategori pekerjaan">
           <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Semua</button>
           <button type="button" class="filter-btn" data-filter="mep" aria-pressed="false">MEP Instansi</button>
           <button type="button" class="filter-btn" data-filter="listrik" aria-pressed="false">Genset &amp; Listrik</button>
@@ -864,7 +859,7 @@
             <div class="office-actions">
               <a
                 class="btn btn-accent"
-                href="https://www.google.com/maps/@-8.3673337,114.616564,12a,75y,267.08h,87.47t/data=!3m7!1e1!3m5!1sVSNdGikFJn6VtHZATV4Icw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D2.5295600154537112%26panoid%3DVSNdGikFJn6VtHZATV4Icw%26yaw%3D267.08264028873174!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                href="https://www.google.com/maps/search/?api=1&query=-8.3673337,114.616564"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -1235,7 +1230,7 @@
                 })(i);
               }
             }
-            nav.style.visibility = items.length <= 1 ? "hidden" : "";
+            nav.style.display = items.length <= 1 ? "none" : "";
             syncDots();
           }
 
@@ -1344,15 +1339,18 @@
               filterBtns[k].classList.toggle("is-active", active);
               filterBtns[k].setAttribute("aria-pressed", active ? "true" : "false");
             }
+            var visibleCount = 0;
             for (var c = 0; c < cards.length; c++) {
               var cat = cards[c].getAttribute("data-category");
               var show = selected === "all" || cat === selected;
               cards[c].classList.toggle("is-hidden", !show);
               if (show) {
+                visibleCount++;
                 cards[c].classList.add("is-visible");
               }
             }
             if (portfolioTrack) {
+              portfolioTrack.classList.toggle("is-single", visibleCount === 1);
               portfolioTrack.scrollTo({ left: 0, behavior: "smooth" });
             }
             if (trackRefreshers["portfolio-grid"]) {
@@ -1521,7 +1519,7 @@
           ? "<strong>CV. Tri Hasta Tunggalindo</strong> " + escHtml(heroLeadText.replace(/^CV\.\s*Tri Hasta Tunggalindo\s*/i, ""))
           : escHtml(cleanText(footerDescEl));
 
-        var phoneLink = document.querySelector(".footer-contact-list a[href^='tel:']");
+        var phoneLink = document.querySelector(".footer-contact-list a[data-wa-phone], .footer-contact-list a[href^='tel:']");
         var phoneDisplay = cleanText(phoneLink).replace(/^\(\+62\)\s*/, "0") || "0818-0558-0462";
         var emailLink = document.querySelector(".footer-contact-list a[href^='mailto:']");
         var emailDisplay = cleanText(emailLink) || "cv.trihastatunggalindo@gmail.com";
