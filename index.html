@@ -9,13 +9,27 @@
     name="description"
     content="CV. Tri Hasta Tunggalindo adalah kontraktor MEP, perdagangan umum, instalatir listrik, automation, serta pengujian tahanan isolasi (Megger Test), grounding, dan penangkal petir berstandar PUIL 2011 / IEC 60364-6 di Negara, Jembrana, Bali."
   />
+  <link rel="canonical" href="https://trihastatunggalindo.vercel.app/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CV. Tri Hasta Tunggalindo" />
+  <meta property="og:locale" content="id_ID" />
   <meta property="og:title" content="CV. Tri Hasta Tunggalindo — Kontraktor MEP, Instalatir Listrik &amp; Automation" />
   <meta
     property="og:description"
     content="Kontraktor MEP, Instalatir Listrik, Automation &amp; Pengujian Instalasi (Megger Test, Grounding, Penangkal Petir) berstandar PUIL 2011 / IEC 60364-6 dengan Berita Acara Digital Terverifikasi QR."
   />
   <meta property="og:url" content="https://trihastatunggalindo.vercel.app/" />
+  <meta property="og:image" content="./assets/og-tht.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CV. Tri Hasta Tunggalindo — Kontraktor MEP, Instalatir Listrik &amp; Automation" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CV. Tri Hasta Tunggalindo — Kontraktor MEP, Instalatir Listrik &amp; Automation" />
+  <meta
+    name="twitter:description"
+    content="Kontraktor MEP, Instalatir Listrik, Automation &amp; Pengujian Instalasi (Megger Test, Grounding, Penangkal Petir) berstandar PUIL 2011 / IEC 60364-6."
+  />
+  <meta name="twitter:image" content="./assets/og-tht.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/logo-tht.svg" />
   <link rel="stylesheet" href="./styles/theme.css" />
   <script>
@@ -30,6 +44,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <div class="brand-accent-bar" aria-hidden="true"></div>
 
   <!-- Navbar Sticky -->
@@ -102,7 +117,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section Minimalis -->
     <section class="hero" id="beranda">
       <div class="container hero-grid">
@@ -634,6 +649,21 @@
     </div>
   </footer>
 
+  <!-- Floating Quick Actions (Fase 5) -->
+  <div class="fab-stack" aria-label="Aksi cepat">
+    <button type="button" class="fab-btn fab-top" id="btn-back-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m18 15-6-6-6 6" />
+      </svg>
+    </button>
+    <a class="fab-btn fab-contact" href="tel:+6281805580462" aria-label="Hubungi CV. Tri Hasta Tunggalindo via Telepon" title="Hubungi 0818-0558-0462">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span class="fab-contact-label">Hubungi Kami</span>
+    </a>
+  </div>
+
   <script>
     (function () {
       var yearEl = document.getElementById("copyright-year");
@@ -675,8 +705,91 @@
               var cat = cards[c].getAttribute("data-category");
               var show = selected === "all" || cat === selected;
               cards[c].classList.toggle("is-hidden", !show);
+              if (show) {
+                cards[c].classList.add("is-visible");
+              }
             }
           });
+        }
+      }
+
+      /* ScrollSpy Navbar Aktif */
+      var navLinks = document.querySelectorAll(".nav-links .nav-link");
+      var trackedSections = [];
+      for (var n = 0; n < navLinks.length; n++) {
+        var href = navLinks[n].getAttribute("href") || "";
+        if (href.charAt(0) === "#") {
+          var sec = document.querySelector(href);
+          if (sec) {
+            trackedSections.push({ link: navLinks[n], el: sec });
+          }
+        }
+      }
+
+      function updateScrollSpy() {
+        var scrollPos = (window.scrollY || window.pageYOffset || 0) + 120;
+        var activeIndex = -1;
+        for (var s = 0; s < trackedSections.length; s++) {
+          if (trackedSections[s].el.offsetTop <= scrollPos) {
+            activeIndex = s;
+          }
+        }
+        for (var u = 0; u < trackedSections.length; u++) {
+          trackedSections[u].link.classList.toggle("is-active", u === activeIndex);
+        }
+      }
+
+      /* Tombol Kembali ke Atas */
+      var backTopBtn = document.getElementById("btn-back-top");
+      function updateBackTop() {
+        if (!backTopBtn) return;
+        var y = window.scrollY || window.pageYOffset || 0;
+        backTopBtn.classList.toggle("is-visible", y > 420);
+      }
+
+      if (backTopBtn) {
+        backTopBtn.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      var scrollTicking = false;
+      function onScroll() {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(function () {
+            updateScrollSpy();
+            updateBackTop();
+            scrollTicking = false;
+          });
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      updateScrollSpy();
+      updateBackTop();
+
+      /* Progressive Scroll-Reveal */
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion && "IntersectionObserver" in window) {
+        var revealTargets = document.querySelectorAll(
+          ".service-card, .pillar-card, .step-card, .project-card, .legal-card, .verify-spotlight, .contact-card, .cta-panel"
+        );
+        var observer = new IntersectionObserver(
+          function (entries) {
+            for (var e = 0; e < entries.length; e++) {
+              if (entries[e].isIntersecting) {
+                entries[e].target.classList.add("is-visible");
+                observer.unobserve(entries[e].target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+        );
+
+        for (var r = 0; r < revealTargets.length; r++) {
+          revealTargets[r].classList.add("reveal");
+          observer.observe(revealTargets[r]);
         }
       }
     })();

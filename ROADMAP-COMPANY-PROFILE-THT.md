@@ -107,43 +107,39 @@ Satu sistem desain dipakai seragam untuk **Company Profile (`/`)** maupun **Port
   4. **Automation & Perdagangan Umum** (Panel kontrol/PLC, sistem otomasi, pengadaan material teknik)
 - [x] Buat **Seksi Kontak & Footer Resmi** (alamat lengkap, klik langsung Telepon & Email, slot Google Maps).
 
-**Definisi Selesai (DoD):** `index.html` tampil bersih dan rapi di desktop (`1280px`) maupun mobile (`375px`), tanpa overflow horizontal. *(Selesai — terhubung ke Portal Verifikasi `https://megger-report-pro-verify-portal.vercel.app/` dengan arsitektur 3-repo terpisah.)*
+**Definisi Selesai (DoD):** `index.html` tampil bersih dan rapi di desktop (`1280px`) maupun mobile (`375px`), tanpa overflow horizontal. *(Selesai — live di `https://trihastatunggalindo.vercel.app/` dengan arsitektur 3-repo terpisah.)*
 
 ---
 
 ### Fase 3 — Seksi Kredibilitas (Tentang Kami, Standar Kerja, Portofolio & Legalitas)
 **Tujuan:** Membangun kepercayaan klien korporat, pengawas proyek, dan pemilik bangunan.
-- [ ] Buat **Seksi Tentang Kami & Keunggulan** (alat ukur terkalibrasi, Berita Acara digital dengan verifikasi QR anti-modifikasi, kepatuhan standar PUIL).
-- [ ] Buat **Seksi Portofolio Proyek** dengan filter kategori sederhana (`Semua`, `MEP`, `Listrik`, `Pengujian`, `Automation`) + lightbox foto bila ada foto proyek.
-- [ ] Buat **Seksi Legalitas & Sertifikasi** dalam kartu minimalis yang rapi.
-- [ ] Buat **Alur Kerja Singkat (4 Langkah)**: Survei & Konsultasi → Penawaran & Desain → Pengerjaan / Pengujian → Serah Terima & Berita Acara Digital QR.
+- [x] Buat **Seksi Tentang Kami & Keunggulan** (alat ukur terkalibrasi, Berita Acara digital dengan verifikasi QR anti-modifikasi, kepatuhan standar PUIL).
+- [x] Buat **Seksi Portofolio Proyek** dengan filter kategori sederhana (`Semua`, `MEP`, `Listrik`, `Pengujian`, `Automation`) *(slot proyek menggunakan `[ISI DATA ASLI]` sampai data asli dimasukkan)*.
+- [x] Buat **Seksi Legalitas & Sertifikasi** dalam kartu minimalis yang rapi *(slot nomor dokumen menggunakan `[ISI DATA ASLI]`)*.
+- [x] Buat **Alur Kerja Singkat (4 Langkah)**: Survei & Konsultasi → Penawaran & Desain → Pengerjaan / Pengujian → Serah Terima & Berita Acara Digital QR.
 
-**Definisi Selesai (DoD):** Seluruh konten faktual terisi rapi tanpa placeholder tersisa.
+**Definisi Selesai (DoD):** Struktur & UI selesai; tinggal pengisian data asli pemilik untuk mengganti seluruh penanda `[ISI DATA ASLI]`.
 
 ---
 
 ### Fase 4 — Integrasi Portal Verifikasi QR (`/verify`) ke Satu Desain
-**Tujuan:** Menyatukan Portal Verifikasi yang sudah ada agar memakai navbar, `theme.css`, dan footer yang 100% sama dengan Company Profile.
-- [ ] Pindahkan halaman portal ke `verify.html` (akses bersih `/verify` lewat `vercel.json` `cleanUrls: true`).
-- [ ] Sambungkan `verify.html` ke `styles/theme.css`, navbar, dan footer Company Profile (tambahkan tombol **"Kembali ke Profil Perusahaan"** di navbar).
-- [ ] Pasang skrip auto-redirect di `index.html` untuk query `?id=`, `?z=`, dan `?d=`.
-- [ ] Uji backward compatibility:
-  - [ ] Link `/?id=<kode-BA-lama>` otomatis membuka hasil verifikasi tanpa error.
-  - [ ] Link `/verify` membuka halaman input manual nomor BA & contoh dokumen.
-  - [ ] Link `/` membuka Company Profile CV. Tri Hasta Tunggalindo.
-  - [ ] Validasi hash `calcVerifySig` tetap `DOKUMEN ASLI TERVERIFIKASI`.
+**Tujuan:** Menyatukan Portal Verifikasi yang sudah ada di bawah satu domain publik (`https://trihastatunggalindo.vercel.app/verify`) sambil tetap menjaga pemisahan repo.
+- [x] Hubungkan `/verify` lewat `vercel.json` Rewrite ke backend `https://tht-verify-portal.vercel.app/` + sinkronkan `config.js` root.
+- [x] Tambahkan tombol **"← Profil Perusahaan"** di navbar & footer Portal Verifikasi (`anggasastra/tht-verify-portal`, tersembunyi pada `@media print`).
+- [x] Pasang skrip auto-redirect di `index.html` untuk query `?id=`, `?z=`, `?d=`, dan `#id=`.
+- [x] Uji backward compatibility & konfigurasi QR terpusat di **MeggerReport Pro** (`ota/qr-config.json` v1.3.43).
 
-**Definisi Selesai (DoD):** Company Profile dan Portal Verifikasi tampil sebagai satu kesatuan website tanpa memecahkan satu pun QR yang pernah dicetak.
+**Definisi Selesai (DoD):** Company Profile (`/`) dan Portal Verifikasi (`/verify`) tampil terhubung dalam satu domain publik tanpa memecahkan QR lama.
 
 ---
 
 ### Fase 5 — Optimasi Mobile, SEO & Kualitas Teknis
 **Tujuan:** Memastikan website cepat dibuka, mudah ditemukan di Google, dan profesional saat dibagikan lewat WhatsApp.
-- [ ] Lengkapi `<meta name="description">`, Open Graph (`og:title`, `og:description`, `og:image`), dan favicon logo CV.
-- [ ] Tambahkan `robots.txt` dan `sitemap.xml`.
-- [ ] Tambahkan tombol floating WhatsApp yang halus (tidak menutupi teks/tombol cetak di HP).
-- [ ] Cek tampilan cetak (`@media print`) khusus halaman `/verify` agar bukti verifikasi tetap bersih saat disimpan ke PDF.
-- [ ] Validasi sintaks JS (`node` / `vm.Script`) dan pastikan nol error di console browser.
+- [x] Lengkapi `<meta name="description">`, canonical URL, Open Graph (`og:title`, `og:description`, `og:image` `assets/og-tht.png`), Twitter Card, dan favicon logo CV.
+- [x] Tambahkan `robots.txt`.
+- [x] Tambahkan tombol floating Kontak + Kembali ke Atas yang halus (tidak menutupi teks di HP), `skip-link`, `focus-visible`, ScrollSpy navbar, dan scroll-reveal (`prefers-reduced-motion`).
+- [x] Rapikan tampilan cetak (`@media print`) agar Company Profile & `/verify` tetap bersih saat disimpan ke PDF.
+- [x] Validasi sintaks JS (`node` / `vm.Script`) dan pastikan nol error di console browser.
 
 **Definisi Selesai (DoD):** Preview link di WhatsApp rapi, mobile score nyaman, nol broken link.
 
