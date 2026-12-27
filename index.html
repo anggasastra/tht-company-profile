@@ -1390,12 +1390,24 @@
         });
       }
 
+      var cachedDocH = 0;
+      var cachedOffsets = [];
+      function recalcLayoutCache() {
+        cachedDocH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        cachedOffsets = [];
+        for (var s = 0; s < trackedSections.length; s++) {
+          cachedOffsets.push(trackedSections[s].el.offsetTop);
+        }
+      }
+      recalcLayoutCache();
+      window.addEventListener("resize", recalcLayoutCache, { passive: true });
+      window.addEventListener("load", recalcLayoutCache, { passive: true });
+
       function updateOnScroll() {
         var y = window.scrollY || window.pageYOffset || 0;
-        var docH = document.documentElement.scrollHeight - window.innerHeight;
-        if (progressEl && docH > 0) {
-          var pct = Math.min(100, Math.max(0, (y / docH) * 100));
-          progressEl.style.width = pct.toFixed(2) + "%";
+        if (progressEl && cachedDocH > 0) {
+          var ratio = Math.min(1, Math.max(0, y / cachedDocH));
+          progressEl.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
         }
         if (navbarEl) {
           navbarEl.classList.toggle("is-scrolled", y > 12);
@@ -1403,14 +1415,11 @@
         if (backTopBtn) {
           backTopBtn.classList.toggle("is-visible", y > 420);
         }
-        if (parallaxEl && !reduceMotion && y < 700) {
-          parallaxEl.style.transform = "translate3d(0, " + Math.round(y * 0.08) + "px, 0) scale(1.04)";
-        }
 
         var scrollPos = y + 140;
         var activeIndex = 0;
-        for (var s = 0; s < trackedSections.length; s++) {
-          if (trackedSections[s].el.offsetTop <= scrollPos) {
+        for (var s = 0; s < cachedOffsets.length; s++) {
+          if (cachedOffsets[s] <= scrollPos) {
             activeIndex = s;
           }
         }
@@ -1431,14 +1440,31 @@
       }, { passive: true });
       updateOnScroll();
 
-      /* Muat Peta Google Maps Interaktif Secara Lazy */
+      /* Muat Peta Google Maps Interaktif Hanya Saat Mendekati Seksi Lokasi */
       var mapEl = document.getElementById("office-map-embed");
       if (mapEl) {
-        var lat = mapEl.getAttribute("data-map-lat");
-        var lng = mapEl.getAttribute("data-map-lng");
-        if (lat && lng) {
-          var mapBase = ["ht", "tps://", "maps.google", ".com/maps?q="].join("");
-          mapEl.setAttribute("src", mapBase + lat + "," + lng + "&z=16&output=embed");
+        function loadOfficeMap() {
+          if (mapEl.getAttribute("src")) return;
+          var lat = mapEl.getAttribute("data-map-lat");
+          var lng = mapEl.getAttribute("data-map-lng");
+          if (lat && lng) {
+            var mapBase = ["ht", "tps://", "maps.google", ".com/maps?q="].join("");
+            mapEl.setAttribute("src", mapBase + lat + "," + lng + "&z=16&output=embed");
+          }
+        }
+        if ("IntersectionObserver" in window) {
+          var mapObs = new IntersectionObserver(function (entries) {
+            for (var m = 0; m < entries.length; m++) {
+              if (entries[m].isIntersecting) {
+                loadOfficeMap();
+                mapObs.disconnect();
+                break;
+              }
+            }
+          }, { rootMargin: "360px 0px" });
+          mapObs.observe(mapEl);
+        } else {
+          loadOfficeMap();
         }
       }
 
