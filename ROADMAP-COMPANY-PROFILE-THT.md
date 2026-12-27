@@ -97,17 +97,17 @@ Satu sistem desain dipakai seragam untuk **Company Profile (`/`)** maupun **Port
 
 ### Fase 2 — Fondasi Design System & Halaman Utama Company Profile (MVP)
 **Tujuan:** Membangun tampilan inti Company Profile yang elegan, ringan, dan responsif.
-- [ ] Buat `styles/theme.css` berisi CSS variables, tipografi, komponen tombol, kartu, navbar sticky, dan footer.
-- [ ] Buat **Navbar Sticky** (Logo + CV. Tri Hasta Tunggalindo + menu: Beranda, Layanan, Proyek, Tentang, tombol **Verifikasi QR** & **WhatsApp**).
-- [ ] Buat **Hero Section Minimalis**: headline tegas, subheadline singkat, 2 tombol CTA (*Konsultasi WhatsApp* + *Cek Keaslian Dokumen QR*).
-- [ ] Buat **Seksi 4 Pilar Layanan**:
+- [x] Buat `styles/theme.css` berisi CSS variables, tipografi, komponen tombol, kartu, navbar sticky, dan footer.
+- [x] Buat **Navbar Sticky** (Logo + CV. Tri Hasta Tunggalindo + menu: Beranda, Layanan, Tentang, Kontak, tombol **Verifikasi QR** & **Hubungi Kami**).
+- [x] Buat **Hero Section Minimalis**: headline tegas, subheadline singkat, 2 tombol CTA (*Konsultasi & Telepon* + *Cek Keaslian Dokumen QR*).
+- [x] Buat **Seksi 4 Pilar Layanan**:
   1. **Kontraktor MEP** (Mechanical, Electrical, Plumbing)
   2. **Instalatir Listrik** (Panel LVMDP/SDP, instalasi gedung, perbaikan & penyeimbangan beban)
   3. **Pengujian Instalasi** (Megger Test, Grounding Test, Penangkal Petir standar PUIL 2011 / IEC 60364-6)
   4. **Automation & Perdagangan Umum** (Panel kontrol/PLC, sistem otomasi, pengadaan material teknik)
-- [ ] Buat **Seksi Kontak & Footer Resmi** (alamat lengkap, klik langsung WhatsApp & Email, embed/link Google Maps).
+- [x] Buat **Seksi Kontak & Footer Resmi** (alamat lengkap, klik langsung Telepon & Email, slot Google Maps).
 
-**Definisi Selesai (DoD):** `index.html` tampil bersih dan rapi di desktop (`1280px`) maupun mobile (`375px`), tanpa overflow horizontal.
+**Definisi Selesai (DoD):** `index.html` tampil bersih dan rapi di desktop (`1280px`) maupun mobile (`375px`), tanpa overflow horizontal. *(Selesai — terhubung ke Portal Verifikasi `https://megger-report-pro-verify-portal.vercel.app/` dengan arsitektur 3-repo terpisah.)*
 
 ---
 
