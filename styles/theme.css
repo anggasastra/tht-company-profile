@@ -242,26 +242,52 @@ a {
   transform: scaleX(1);
 }
 
-.nav-phone {
+.nav-pdf-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 13.5px;
-  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--navy-900);
+  background: var(--bg-white);
   color: var(--navy-900);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.nav-pdf-btn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
   transition: color 0.16s ease;
 }
 
-.nav-phone svg {
-  width: 16px;
-  height: 16px;
-  color: var(--accent);
-  flex-shrink: 0;
+.nav-pdf-btn:hover {
+  background: var(--navy-900);
+  color: #FFFFFF;
 }
 
-.nav-phone:hover {
-  color: var(--accent);
+.nav-pdf-btn:hover svg {
+  color: #FFFFFF;
+}
+
+.mobile-pdf-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--navy-900);
+  background: var(--navy-900);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .nav-toggle {
@@ -1464,12 +1490,12 @@ a {
   .services-row {
     grid-template-columns: repeat(2, 1fr);
   }
-  .nav-phone {
-    display: none;
-  }
 }
 
 @media (max-width: 980px) {
+  .nav-pdf-btn {
+    display: none;
+  }
   .hero-split {
     grid-template-columns: 1fr;
   }
