@@ -1088,6 +1088,202 @@ a {
 }
 
 /* ==========================================================================
+   Sektor Dilayani & Perdagangan Umum
+   ========================================================================== */
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.sector-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sector-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: rgba(234, 76, 29, 0.45);
+}
+
+.sector-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--navy-900);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sector-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sector-title {
+  margin: 4px 0 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--navy-900);
+  line-height: 1.3;
+}
+
+.sector-desc {
+  margin: 0;
+  font-size: 13.6px;
+  color: var(--ink-600);
+  line-height: 1.62;
+}
+
+.sector-list {
+  margin: 4px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border-light);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.8px;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.sector-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sector-list li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Lokasi Kantor Interaktif & Jam Operasional
+   ========================================================================== */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.map-frame {
+  min-height: 360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg-page);
+  box-shadow: var(--shadow-card);
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+  display: block;
+}
+
+.office-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--navy-900);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.office-title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.office-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.office-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.office-row-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.office-row-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.office-row-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-bottom: 2px;
+}
+
+.office-row-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy-900);
+  line-height: 1.5;
+}
+
+.office-row-note {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-500);
+}
+
+.office-actions {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==========================================================================
    Footer Korporat 3 Kolom (Persis Referensi Pengguna)
    ========================================================================== */
 .site-footer {
@@ -1451,16 +1647,15 @@ a {
    Responsive Breakpoints (Desktop, Tablet, Mobile)
    ========================================================================== */
 @media (max-width: 1140px) {
-  .services-row {
+  .services-row,
+  .sectors-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 980px) {
-  .nav-pdf-btn {
-    display: none;
-  }
-  .hero-split {
+  .hero-split,
+  .location-grid {
     grid-template-columns: 1fr;
   }
   .hero-left {
@@ -1513,6 +1708,7 @@ a {
     grid-template-columns: 1fr;
   }
   .services-row,
+  .sectors-grid,
   .workflow-grid,
   .materials-grid,
   .legal-grid,
