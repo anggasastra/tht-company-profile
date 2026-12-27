@@ -1390,7 +1390,319 @@ button:focus-visible {
   }
 }
 
+/* ==========================================================================
+   Improvement Pack: Standar Material, Lightbox Foto, FAQ Accordion, Print PDF
+   ========================================================================== */
+.materials-box {
+  margin-top: 32px;
+  background: rgba(17, 31, 56, 0.78);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: var(--radius-md);
+  padding: 26px;
+}
+
+.materials-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.materials-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.std-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.std-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--brand-sky);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.material-group {
+  background: rgba(7, 16, 32, 0.55);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.material-group-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-sky);
+  margin-bottom: 6px;
+}
+
+.material-group-list {
+  margin: 0;
+  font-size: 13px;
+  color: #E2E8F0;
+  line-height: 1.5;
+}
+
+.materials-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--ink-on-dark-muted);
+}
+
+/* Zoomable Card Media + Lightbox Modal */
+.card-media {
+  cursor: zoom-in;
+}
+
+.card-media::after {
+  content: "Perbesar";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: rgba(7, 16, 32, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.service-card:hover .card-media::after,
+.project-card:hover .card-media::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(5, 11, 22, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  background: var(--bg-dark-card);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  transform: scale(0.96);
+  transition: transform 0.22s ease;
+}
+
+.lightbox.is-open .lightbox-dialog {
+  transform: scale(1);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(7, 16, 32, 0.82);
+  color: var(--white);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close:hover {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: var(--bg-dark);
+}
+
+.lightbox-caption {
+  padding: 16px 20px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.lightbox-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.lightbox-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-on-dark-muted);
+}
+
+/* Tombol Aksi Legalitas (Unduh PDF + Validasi QR) */
+.legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* FAQ Accordion Section */
+.section-dark-alt {
+  background: #0F1D36;
+  color: var(--ink-on-dark);
+  border-top: 1px solid var(--line-dark);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 860px;
+}
+
+.faq-item {
+  background: var(--bg-dark-card);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.faq-item[open] {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.faq-q {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-q::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand-sky);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] .faq-q::after {
+  content: "−";
+  color: var(--brand-red);
+}
+
+.faq-a {
+  padding: 0 22px 18px;
+  font-size: 14px;
+  color: #CBD5E1;
+  line-height: 1.65;
+}
+
+/* Kop Resmi Khusus Cetak / Simpan PDF */
+.print-letterhead {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .materials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .materials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media print {
+  .print-letterhead {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 0 16px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #0B1528;
+  }
+
+  .print-letterhead img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+
+  .print-letterhead-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0B1528;
+  }
+
+  .print-letterhead-sub {
+    font-size: 12px;
+    color: #475569;
+  }
+
   .skip-link,
   .navbar,
   .mobile-menu,
@@ -1398,7 +1710,9 @@ button:focus-visible {
   .filter-bar,
   .hero-cta,
   .cta-panel-actions,
-  .verify-footnote {
+  .verify-footnote,
+  .lightbox,
+  .card-media::after {
     display: none !important;
   }
 
@@ -1410,12 +1724,14 @@ button:focus-visible {
 
   .section,
   .section-dark,
+  .section-dark-alt,
   .section-steel,
   .hero {
-    padding: 20px 0;
+    padding: 16px 0;
     background: #FFFFFF;
     color: #0F172A;
     background-image: none;
+    border: none;
   }
 
   .hero-bg-wrap,
@@ -1425,10 +1741,33 @@ button:focus-visible {
 
   .hero-title,
   .section-dark .section-title,
+  .section-dark-alt .section-title,
   .pillar-card h3,
   .step-card h3,
-  .legal-title {
+  .legal-title,
+  .materials-head h3,
+  .faq-q {
     color: #0F172A;
+  }
+
+  .pillar-card,
+  .step-card,
+  .legal-card,
+  .materials-box,
+  .material-group,
+  .faq-item {
+    background: #FFFFFF;
+    border-color: #CBD5E1;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .pillar-card p,
+  .step-card p,
+  .legal-desc,
+  .material-group-list,
+  .faq-a {
+    color: #334155;
   }
 
   .reveal {

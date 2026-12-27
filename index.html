@@ -96,6 +96,17 @@
   </header>
 
   <main id="main-content">
+    <!-- Kop Resmi Khusus Cetak / Unduh PDF -->
+    <div class="container print-letterhead">
+      <img src="./assets/logo-tht.png" alt="Logo CV. Tri Hasta Tunggalindo" width="56" height="56" />
+      <div>
+        <div class="print-letterhead-title">CV. TRI HASTA TUNGGALINDO</div>
+        <div class="print-letterhead-sub">
+          Kontraktor MEP, Instalatir Listrik, Genset &amp; Automation &bull; Jl. Danau Toba No. 29 Terusan, Lelateng, Negara, Jembrana, Bali 82214 &bull; Telp/WA: 0818-0558-0462
+        </div>
+      </div>
+    </div>
+
     <!-- Hero Banner Full-Bleed Pekerjaan MEP dengan Parallax -->
     <section class="hero" id="beranda">
       <div class="hero-bg-wrap" id="hero-parallax" aria-hidden="true">
@@ -369,6 +380,40 @@
             <p>Pengujian operasional menyeluruh, serah terima pekerjaan, serta dukungan maintenance berkala.</p>
           </div>
         </div>
+
+        <!-- Standar Teknis & Referensi Material Proyek (Format Teks Aman Tanpa Logo Merek) -->
+        <div class="materials-box">
+          <div class="materials-head">
+            <h3>Acuan Standar Teknis &amp; Referensi Material Proyek</h3>
+            <div class="std-badges" aria-label="Acuan Standar Teknis">
+              <span class="std-badge">PUIL 2011</span>
+              <span class="std-badge">SNI</span>
+              <span class="std-badge">IEC 60364-6</span>
+              <span class="std-badge">K3 LISTRIK</span>
+            </div>
+          </div>
+          <div class="materials-grid">
+            <div class="material-group">
+              <div class="material-group-label">Panel &amp; Proteksi</div>
+              <p class="material-group-list">Schneider Electric, ABB, Chint, Siemens, dan merek berstandar IEC lainnya.</p>
+            </div>
+            <div class="material-group">
+              <div class="material-group-label">Kabel &amp; Instalasi</div>
+              <p class="material-group-list">Supreme, Kabelmetal, Broco, Clipsal, serta conduit &amp; aksesori standar SNI.</p>
+            </div>
+            <div class="material-group">
+              <div class="material-group-label">Pompa &amp; Utilitas Air</div>
+              <p class="material-group-list">Grundfos, Ebara, Tsurumi, Shimizu, dan komponen pemipaan gedung.</p>
+            </div>
+            <div class="material-group">
+              <div class="material-group-label">Genset &amp; Otomasi</div>
+              <p class="material-group-list">Panel ATS/AMF, motor pintu pagar otomatis, sensor, dan modul kontrol IoT.</p>
+            </div>
+          </div>
+          <p class="materials-note">
+            Catatan: Seluruh nama merek merupakan milik masing-masing pemegang merek dagang dan digunakan sesuai spesifikasi kebutuhan proyek.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -514,18 +559,78 @@
           </div>
         </div>
 
-        <!-- Layanan Pendukung: Validasi Berita Acara Uji Megger (Hanya Tombol, Tanpa Teks Link) -->
+        <!-- Layanan Pendukung: Unduh Profil PDF & Validasi Berita Acara Uji Megger -->
         <div class="verify-footnote">
           <div class="verify-footnote-text">
-            <h3>Validasi Berita Acara Pengujian Megger</h3>
+            <h3>Dokumen Profil Perusahaan &amp; Validasi Uji Megger</h3>
             <p>
-              Khusus untuk klien yang menerima dokumen Berita Acara pengujian tahanan isolasi (Megger Test), keaslian
-              dokumen dapat dicek melalui tombol validasi berikut.
+              Simpan ringkasan profil CV. Tri Hasta Tunggalindo dalam format PDF untuk keperluan penawaran, atau cek
+              keaslian Berita Acara pengujian Megger melalui tombol validasi.
             </p>
           </div>
-          <a class="btn btn-outline-dark" href="/verify">
-            Verifikasi Dokumen QR
-          </a>
+          <div class="legal-actions">
+            <button type="button" class="btn btn-accent" id="btn-download-pdf">
+              Unduh Profil (PDF)
+            </button>
+            <a class="btn btn-outline-dark" href="/verify">
+              Verifikasi Dokumen QR
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seksi FAQ Singkat (5 Pertanyaan Umum Klien) -->
+    <section class="section section-dark-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            Pertanyaan Umum (FAQ)
+          </div>
+          <h2 class="section-title">Informasi Cepat Seputar Layanan Kami</h2>
+          <p class="section-desc">
+            Jawaban singkat atas hal-hal yang paling sering ditanyakan sebelum memulai survei atau pekerjaan.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-q">Wilayah mana saja yang dilayani CV. Tri Hasta Tunggalindo?</summary>
+            <div class="faq-a">
+              Kantor kami berlokasi di Negara, Kabupaten Jembrana, Bali. Kami melayani pekerjaan MEP, instalasi listrik,
+              genset, automasi, dan maintenance pompa untuk instansi, bangunan gedung, maupun fasilitas umum di wilayah
+              Jembrana dan area Bali sesuai kesepakatan proyek.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Bagaimana alur survei lokasi dan permintaan penawaran (RAB)?</summary>
+            <div class="faq-a">
+              Anda cukup menghubungi kami via tombol WhatsApp atau email, lalu tim kami menjadwalkan survei kondisi
+              lapangan untuk menyusun rincian pekerjaan, spesifikasi material, dan penawaran biaya (RAB) yang transparan.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Apakah melayani maintenance berkala pompa submersible dan genset?</summary>
+            <div class="faq-a">
+              Ya. Selain instalasi baru, kami rutin menangani perawatan berkala, pengecekan panel kontrol, perbaikan, dan
+              troubleshooting untuk pompa submersible, genset bangunan gedung, maupun gangguan instalasi listrik.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Apakah berpengalaman menangani pekerjaan instansi pemerintah?</summary>
+            <div class="faq-a">
+              Ya. CV. Tri Hasta Tunggalindo berpengalaman sebagai rekanan pekerjaan MEP di Dinas Perhubungan dan Dinas
+              Lingkungan Hidup Kabupaten Jembrana serta siap mendukung kebutuhan teknis fasilitas umum dan perkantoran.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-q">Bagaimana cara mengecek keaslian Berita Acara pengujian Megger?</summary>
+            <div class="faq-a">
+              Untuk proyek pengujian tahanan isolasi (Megger Test), klien dapat memindai QR pada lembar Berita Acara atau
+              membuka tombol Verifikasi Dokumen QR pada bagian Legalitas di atas.
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -587,6 +692,21 @@
                 <div class="contact-label">Email Resmi</div>
                 <div class="contact-value">
                   <a href="mailto:cv.trihastatunggalindo@gmail.com">cv.trihastatunggalindo@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-ico" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Jam Operasional &amp; Layanan</div>
+                <div class="contact-value">
+                  Senin &ndash; Sabtu &bull; <span class="data-placeholder">[ISI DATA ASLI: Jam Operasional]</span>
                 </div>
               </div>
             </div>
@@ -852,6 +972,53 @@
         }
       }
 
+      /* Tombol Unduh / Cetak Company Profile (PDF) */
+      var btnPdf = document.getElementById("btn-download-pdf");
+      if (btnPdf) {
+        btnPdf.addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      /* Lightbox Foto Interaktif (Klik Foto Layanan / Portofolio) */
+      var lb = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbTitle = document.getElementById("lightbox-title");
+      var lbDesc = document.getElementById("lightbox-desc");
+      var lbClose = document.getElementById("lightbox-close");
+
+      function closeLightbox() {
+        if (!lb) return;
+        lb.classList.remove("is-open");
+        lb.setAttribute("aria-hidden", "true");
+      }
+
+      if (lb && lbImg) {
+        var mediaBoxes = document.querySelectorAll(".card-media");
+        for (var z = 0; z < mediaBoxes.length; z++) {
+          mediaBoxes[z].addEventListener("click", function () {
+            var img = this.querySelector("img");
+            if (!img) return;
+            var card = this.closest("article");
+            var titleEl = card ? card.querySelector("h3") : null;
+            var descEl = card ? card.querySelector("p") : null;
+            lbImg.src = img.currentSrc || img.src;
+            lbImg.alt = img.alt || "Dokumentasi Pekerjaan";
+            if (lbTitle) lbTitle.textContent = titleEl ? titleEl.textContent.trim() : img.alt;
+            if (lbDesc) lbDesc.textContent = descEl ? descEl.textContent.trim() : "";
+            lb.classList.add("is-open");
+            lb.setAttribute("aria-hidden", "false");
+          });
+        }
+        if (lbClose) lbClose.addEventListener("click", closeLightbox);
+        lb.addEventListener("click", function (ev) {
+          if (ev.target === lb) closeLightbox();
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && lb.classList.contains("is-open")) closeLightbox();
+        });
+      }
+
       /* Auto-Fallback Ekstensi Gambar per Folder (foto.jpg -> foto.png -> foto.webp -> foto.jpeg) */
       var slotImages = document.querySelectorAll("img[data-img-slot]");
       var extOrder = ["png", "webp", "jpeg"];
@@ -867,5 +1034,17 @@
       }
     })();
   </script>
+
+  <!-- Lightbox Modal Foto -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup pratinjau foto">&times;</button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <h3 class="lightbox-title" id="lightbox-title"></h3>
+        <p class="lightbox-desc" id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
