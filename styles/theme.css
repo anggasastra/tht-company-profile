@@ -1,36 +1,33 @@
 /* ==========================================================================
-   Kandidat 2 — Konsep Nomor 4: Executive Corporate Warm Contrast
+   Kandidat 2 (Full) — Konsep Nomor 4: Executive Corporate Warm Contrast
    CV. Tri Hasta Tunggalindo (MEP, Instalatir Listrik, Genset & Automation)
    ========================================================================== */
 
 :root {
-  /* Palet Executive Corporate Warm Contrast */
-  --exec-dark: #111622;
-  --exec-dark-2: #171E2E;
-  --exec-card: #1C2538;
-  --exec-border: rgba(255, 255, 255, 0.11);
+  /* Palet Resmi Konsep 4: Executive Navy, Corporate Orange-Red & Crisp Light */
+  --navy-900: #0F2342;
+  --navy-800: #132B52;
+  --navy-700: #1B3A6B;
+  --navy-glass: rgba(255, 255, 255, 0.06);
+  --navy-border: rgba(255, 255, 255, 0.15);
 
-  --warm-sand: #F3EFE7;
-  --warm-ivory: #FAF8F4;
-  --surface: #FFFFFF;
+  --accent: #EA4C1D;
+  --accent-hover: #D03E14;
+  --accent-soft: rgba(234, 76, 29, 0.1);
 
-  --ink-900: #141B29;
-  --ink-700: #2C3648;
-  --ink-600: #4F5B6E;
-  --ink-500: #6B778A;
+  --bg-page: #F6F8FB;
+  --bg-white: #FFFFFF;
+  --border-light: #E2E8F0;
 
-  --ink-light: #F8FAFC;
+  --ink-900: #0F2342;
+  --ink-700: #334155;
+  --ink-600: #475569;
+  --ink-500: #64748B;
+
+  --ink-light: #FFFFFF;
   --ink-light-muted: #CBD5E1;
   --ink-light-dim: #94A3B8;
 
-  /* Garis & Aksen Resmi */
-  --rule: #DFD9CC;
-  --rule-strong: #141B29;
-
-  --brand-red: #E03119;
-  --brand-red-hover: #C22712;
-  --brand-brass: #C89B54;
-  --brand-blue: #1D64F2;
   --brand-wa: #25D366;
   --brand-wa-hover: #1EBE5D;
 
@@ -39,20 +36,19 @@
   --warn-bg: #FEF3C7;
   --warn-border: #F59E0B;
 
-  /* Bentuk & Bayangan Korporat Tegas */
-  --radius-lg: 10px;
-  --radius-md: 6px;
-  --radius-sm: 4px;
-  --shadow-card: 0 12px 30px -16px rgba(17, 22, 34, 0.16);
-  --shadow-hover: 0 22px 44px -18px rgba(17, 22, 34, 0.26);
+  /* Radius & Bayangan Korporat Modern */
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --shadow-card: 0 8px 24px -10px rgba(15, 35, 66, 0.10);
+  --shadow-hover: 0 18px 36px -14px rgba(15, 35, 66, 0.18);
 
   /* Tipografi */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout & Gutter Responsif Semua Layar */
-  --container-max: 1240px;
-  --gutter: clamp(16px, 4.5vw, 56px);
+  --container-max: 1260px;
+  --gutter: clamp(16px, 4vw, 48px);
   --navbar-height: 76px;
 }
 
@@ -65,16 +61,16 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  background: var(--exec-dark);
+  background: var(--bg-white);
 }
 
 body {
   margin: 0;
   padding-top: var(--navbar-height);
   font-family: var(--font-sans);
-  background: var(--warm-sand);
+  background: var(--bg-page);
   color: var(--ink-900);
-  line-height: 1.64;
+  line-height: 1.62;
   overflow-x: clip;
   min-height: 100vh;
   display: flex;
@@ -82,7 +78,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: calc(var(--navbar-height) + 10px);
+  scroll-margin-top: calc(var(--navbar-height) + 8px);
 }
 
 img, svg {
@@ -108,7 +104,7 @@ a {
   top: 0;
   z-index: 999;
   padding: 10px 16px;
-  background: var(--brand-red);
+  background: var(--accent);
   color: #FFFFFF;
   font-weight: 700;
 }
@@ -119,7 +115,7 @@ a {
 }
 
 /* ==========================================================================
-   Navbar Sticky Executive Dark (Tanpa Tombol Hubungi Kami Dobel)
+   Navbar Sticky Putih Korporat (Persis Konsep 4, Tanpa Tombol Hubungi Dobel)
    ========================================================================== */
 .navbar {
   position: fixed;
@@ -127,16 +123,15 @@ a {
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(17, 22, 34, 0.93);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  transition: box-shadow 0.22s ease, background-color 0.22s ease;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+  transition: box-shadow 0.22s ease;
 }
 
 .navbar.is-scrolled {
-  background: rgba(13, 18, 29, 0.98);
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 8px 24px -12px rgba(15, 35, 66, 0.16);
 }
 
 .scroll-progress {
@@ -145,7 +140,7 @@ a {
   bottom: -1px;
   height: 2.5px;
   width: 0%;
-  background: linear-gradient(90deg, var(--brand-red), var(--brand-brass));
+  background: linear-gradient(90deg, var(--accent), var(--navy-800));
   transition: width 0.08s linear;
   pointer-events: none;
 }
@@ -161,7 +156,7 @@ a {
 .brand-wrap {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   min-width: 0;
 }
 
@@ -169,13 +164,9 @@ a {
   width: 42px;
   height: 42px;
   flex-shrink: 0;
-  padding: 3px;
-  border-radius: 6px;
-  background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
 }
 
 .brand-logo img {
@@ -189,10 +180,10 @@ a {
 }
 
 .brand-title {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  color: #FFFFFF;
+  letter-spacing: 0.02em;
+  color: var(--accent);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -200,12 +191,11 @@ a {
 }
 
 .brand-sub {
-  font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--brand-brass);
+  color: var(--ink-500);
   margin-top: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -215,17 +205,15 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 26px;
 }
 
 .nav-link {
   position: relative;
-  padding: 8px 0;
-  font-size: 12.5px;
+  padding: 6px 0;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-light-muted);
+  color: var(--ink-700);
   transition: color 0.16s ease;
   white-space: nowrap;
 }
@@ -233,7 +221,7 @@ a {
 .nav-link:hover,
 .nav-link:focus-visible,
 .nav-link.is-active {
-  color: #FFFFFF;
+  color: var(--navy-900);
 }
 
 .nav-link::after {
@@ -241,17 +229,39 @@ a {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: -2px;
   height: 2px;
-  background: var(--brand-red);
+  background: var(--accent);
   transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.22s ease;
+  transform-origin: center;
+  transition: transform 0.2s ease;
 }
 
 .nav-link:hover::after,
 .nav-link.is-active::after {
   transform: scaleX(1);
+}
+
+.nav-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy-900);
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.nav-phone svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.nav-phone:hover {
+  color: var(--accent);
 }
 
 .nav-toggle {
@@ -261,17 +271,17 @@ a {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
-  color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  background: var(--bg-white);
+  color: var(--navy-900);
   cursor: pointer;
 }
 
 .mobile-menu {
   display: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: #101521;
-  padding: 14px var(--gutter) 20px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-white);
+  padding: 12px var(--gutter) 18px;
 }
 
 .mobile-menu.is-open {
@@ -285,18 +295,16 @@ a {
 }
 
 .mobile-nav-list a {
-  padding: 11px 12px;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-light-muted);
+  color: var(--ink-700);
 }
 
 .mobile-nav-list a:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #FFFFFF;
+  background: var(--bg-page);
+  color: var(--accent);
 }
 
 /* ==========================================================================
@@ -307,12 +315,10 @@ a {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 24px;
+  padding: 12px 22px;
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   border: 1.5px solid transparent;
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
@@ -322,498 +328,408 @@ a {
   transform: translateY(1px);
 }
 
-.btn-red {
-  background: var(--brand-red);
+.btn-accent {
+  background: var(--accent);
   color: #FFFFFF;
-  box-shadow: 0 10px 24px -10px rgba(224, 49, 25, 0.65);
+  box-shadow: 0 8px 20px -8px rgba(234, 76, 29, 0.55);
 }
 
-.btn-red:hover {
-  background: var(--brand-red-hover);
-  box-shadow: 0 14px 28px -10px rgba(224, 49, 25, 0.78);
+.btn-accent:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 12px 24px -8px rgba(234, 76, 29, 0.68);
 }
 
-.btn-glass {
-  background: rgba(255, 255, 255, 0.07);
+.btn-outline-light {
+  background: transparent;
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.32);
-  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
-.btn-glass:hover {
-  background: rgba(255, 255, 255, 0.15);
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.1);
   border-color: #FFFFFF;
 }
 
-.btn-light {
-  background: #FFFFFF;
-  color: var(--ink-900);
-}
-
-.btn-light:hover {
-  background: var(--warm-sand);
-}
-
 /* ==========================================================================
-   Hero Section — Full-Bleed Executive Corporate Banner
+   Hero Section — Full 50/50 Split-Screen (Executive Navy Kiri | Foto MEP Kanan)
    ========================================================================== */
-.hero {
-  position: relative;
-  min-height: clamp(560px, 78vh, 720px);
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: clamp(500px, 66vh, 620px);
+  background: var(--navy-900);
+  overflow: hidden;
+}
+
+.hero-left {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: var(--exec-dark);
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(155deg, var(--navy-900) 0%, var(--navy-800) 100%);
   color: #FFFFFF;
-  overflow: hidden;
-  border-bottom: 3px solid var(--brand-brass);
+  padding-block: clamp(44px, 5.5vw, 72px);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: clamp(28px, 4.2vw, 60px);
 }
 
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.hero-bg img {
+.hero-left-inner {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 35%;
-  transform: scale(1.04);
-  will-change: transform;
-  filter: saturate(0.92) contrast(1.05);
-}
-
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(102deg, rgba(13, 18, 29, 0.94) 0%, rgba(15, 22, 36, 0.84) 48%, rgba(17, 24, 39, 0.42) 100%),
-    linear-gradient(180deg, rgba(13, 18, 29, 0.25) 0%, rgba(13, 18, 29, 0.78) 100%);
-}
-
-.hero-main {
-  position: relative;
-  z-index: 2;
-  padding-top: clamp(56px, 8vw, 96px);
-  padding-bottom: clamp(40px, 6vw, 64px);
-}
-
-.hero-content {
-  max-width: 720px;
+  max-width: 575px;
 }
 
 .hero-kicker {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--brand-brass);
-  margin-bottom: 18px;
+  color: #FF784E;
+  margin-bottom: 14px;
 }
 
 .hero-kicker::before {
   content: "";
-  width: 28px;
+  width: 22px;
   height: 2px;
-  background: var(--brand-red);
+  background: var(--accent);
 }
 
 .hero-title {
   margin: 0;
-  font-size: clamp(32px, 4.8vw, 56px);
+  font-size: clamp(28px, 3.2vw, 44px);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
 }
 
-.hero-title span {
-  color: #F3C98B;
-}
-
 .hero-lead {
-  margin: 22px 0 0;
-  max-width: 610px;
-  font-size: clamp(15px, 1.5vw, 17px);
-  line-height: 1.72;
+  margin: 18px 0 0;
+  font-size: clamp(14.5px, 1.3vw, 15.8px);
+  line-height: 1.7;
   color: var(--ink-light-muted);
 }
 
 .hero-lead strong {
   color: #FFFFFF;
-  font-weight: 700;
 }
 
 .hero-actions {
-  margin-top: 30px;
+  margin-top: 26px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-/* Executive Capability Strip di Dasar Hero */
-.hero-strip {
-  position: relative;
-  z-index: 2;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(13, 18, 29, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.hero-strip-grid {
+.hero-stats {
+  margin-top: 32px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
-.hero-pillar {
-  padding: 20px 20px 20px 0;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+.hero-stat-box {
+  padding: 14px 12px;
+  border-radius: var(--radius-md);
+  background: var(--navy-glass);
+  border: 1px solid var(--navy-border);
+  text-align: center;
 }
 
-.hero-pillar:not(:first-child) {
-  padding-left: 20px;
-}
-
-.hero-pillar:last-child {
-  border-right: none;
-  padding-right: 0;
-}
-
-.hero-pillar-label {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--brand-brass);
-  margin-bottom: 4px;
-}
-
-.hero-pillar-text {
-  font-size: 13.5px;
-  font-weight: 600;
+.hero-stat-val {
+  font-size: 16px;
+  font-weight: 800;
   color: #FFFFFF;
-  line-height: 1.4;
+  line-height: 1.25;
+}
+
+.hero-stat-lbl {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--ink-light-muted);
+  line-height: 1.35;
+}
+
+.hero-right {
+  position: relative;
+  min-height: 360px;
+  background: #0B1930;
+  overflow: hidden;
+}
+
+.hero-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+  will-change: transform;
 }
 
 /* ==========================================================================
-   Section Scaffolding (Warm Sand, Warm Ivory, Executive Dark)
+   Section Scaffolding (Centered Executive Corporate Headers)
    ========================================================================== */
 .section {
-  padding-block: clamp(64px, 8vw, 96px);
-  background: var(--warm-sand);
+  padding-block: clamp(56px, 7vw, 88px);
+  background: var(--bg-page);
 }
 
-.section-ivory {
-  background: var(--warm-ivory);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+.section-white {
+  background: var(--bg-white);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
 }
 
-.section-dark {
-  background: var(--exec-dark);
-  color: var(--ink-light);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+.section-navy {
+  background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  color: #FFFFFF;
 }
 
-.section-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: clamp(32px, 4.5vw, 48px);
-}
-
-.section-head {
-  max-width: 680px;
+.section-header-center {
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: clamp(32px, 4vw, 48px);
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--brand-red);
-  margin-bottom: 10px;
+  color: var(--accent);
+  margin-bottom: 8px;
 }
 
-.eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 2px;
-  background: var(--brand-red);
-}
-
-.section-dark .eyebrow {
-  color: var(--brand-brass);
-}
-
-.section-dark .eyebrow::before {
-  background: var(--brand-brass);
+.section-navy .eyebrow {
+  color: #FF784E;
 }
 
 .section-title {
   margin: 0;
-  font-size: clamp(25px, 3.2vw, 38px);
+  font-size: clamp(24px, 3vw, 34px);
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.22;
   letter-spacing: -0.02em;
-  color: var(--ink-900);
+  color: var(--navy-900);
 }
 
-.section-dark .section-title {
+.section-navy .section-title {
   color: #FFFFFF;
 }
 
 .section-desc {
   margin: 12px 0 0;
-  font-size: 15.5px;
+  font-size: 15px;
   color: var(--ink-600);
-  line-height: 1.68;
+  line-height: 1.66;
 }
 
-.section-dark .section-desc {
+.section-navy .section-desc {
   color: var(--ink-light-muted);
 }
 
-.section-link {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-900);
-  padding-bottom: 4px;
-  border-bottom: 2px solid var(--brand-red);
-  transition: color 0.16s ease;
-}
-
-.section-link:hover {
-  color: var(--brand-red);
-}
-
 /* ==========================================================================
-   Seksi 01: Executive 2x2 Photo-Topped Service Cards
+   Seksi 1: Layanan Utama — 4-Column Row Cards (Persis Konsep 4)
    ========================================================================== */
-.services-grid {
+.services-row {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
 .service-card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-md);
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-card);
   cursor: pointer;
-  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--brand-brass);
+  border-color: rgba(234, 76, 29, 0.45);
 }
 
 .service-media {
-  position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: var(--exec-dark-2);
+  background: var(--navy-900);
 }
 
 .service-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s ease;
+  transition: transform 0.42s ease;
 }
 
 .service-card:hover .service-media img {
-  transform: scale(1.05);
-}
-
-.service-num-badge {
-  position: absolute;
-  left: 16px;
-  top: 16px;
-  padding: 5px 11px;
-  border-radius: 3px;
-  background: rgba(17, 22, 34, 0.88);
-  border-left: 3px solid var(--brand-red);
-  color: #FFFFFF;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.service-zoom-pill {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  padding: 5px 10px;
-  border-radius: 3px;
-  background: rgba(17, 22, 34, 0.82);
-  color: #FFFFFF;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.service-card:hover .service-zoom-pill {
-  opacity: 1;
-  transform: translateY(0);
+  transform: scale(1.06);
 }
 
 .service-body {
-  padding: 24px 26px 26px;
-  border-top: 3px solid var(--exec-dark);
-  transition: border-top-color 0.22s ease;
-}
-
-.service-card:hover .service-body {
-  border-top-color: var(--brand-red);
-}
-
-.service-kicker {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--brand-red);
-  margin-bottom: 6px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .service-title {
   margin: 0;
-  font-size: 20px;
+  font-size: 16.5px;
   font-weight: 800;
-  color: var(--ink-900);
-  line-height: 1.28;
+  color: var(--navy-900);
+  line-height: 1.3;
 }
 
 .service-desc {
-  margin: 10px 0 0;
-  font-size: 14.5px;
+  margin: 9px 0 0;
+  font-size: 13.4px;
   color: var(--ink-600);
-  line-height: 1.66;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.service-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.service-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: var(--ink-700);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.service-cat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.service-more {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.service-card:hover .service-more {
+  text-decoration: underline;
 }
 
 /* ==========================================================================
-   Seksi 02: Dark Executive Band (Keunggulan, Alur Kerja, Material)
+   Seksi 2: Executive Navy Band — Keunggulan, Alur Kerja & Standar Material
    ========================================================================== */
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 20px;
 }
 
 .pillar-card {
-  background: var(--exec-card);
-  border: 1px solid var(--exec-border);
-  border-top: 3px solid var(--brand-brass);
-  border-radius: var(--radius-md);
-  padding: 26px 24px;
+  background: var(--navy-glass);
+  border: 1px solid var(--navy-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px;
 }
 
-.pillar-num {
-  font-family: var(--font-mono);
+.pillar-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(234, 76, 29, 0.18);
+  color: #FF8C66;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--brand-brass);
-  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
 .pillar-card h3 {
-  margin: 0 0 10px;
-  font-size: 18px;
+  margin: 0 0 8px;
+  font-size: 17.5px;
   font-weight: 700;
   color: #FFFFFF;
 }
 
 .pillar-card p {
   margin: 0;
-  font-size: 14.2px;
+  font-size: 14px;
   color: var(--ink-light-muted);
-  line-height: 1.66;
+  line-height: 1.64;
 }
 
-.workflow-strip {
-  margin-top: 36px;
-  padding-top: 36px;
-  border-top: 1px solid var(--exec-border);
+.workflow-grid {
+  margin-top: 28px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
 
 .step-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--exec-border);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--navy-border);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 20px 18px;
 }
 
-.step-badge {
-  display: inline-block;
-  padding: 3px 9px;
-  border-radius: 3px;
-  background: rgba(224, 49, 25, 0.18);
-  border: 1px solid rgba(224, 49, 25, 0.45);
-  color: #FCA5A5;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
   margin-bottom: 12px;
 }
 
 .step-card h3 {
-  margin: 0 0 8px;
-  font-size: 16px;
+  margin: 0 0 6px;
+  font-size: 15.5px;
   font-weight: 700;
   color: #FFFFFF;
 }
 
 .step-card p {
   margin: 0;
-  font-size: 13.8px;
+  font-size: 13.4px;
   color: var(--ink-light-dim);
-  line-height: 1.6;
+  line-height: 1.58;
 }
 
 .materials-panel {
-  margin-top: 32px;
-  background: #171F30;
-  border: 1px solid rgba(200, 155, 84, 0.3);
-  border-radius: var(--radius-md);
-  padding: 28px;
+  margin-top: 28px;
+  background: var(--bg-white);
+  color: var(--ink-900);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.45);
 }
 
 .materials-head {
@@ -822,15 +738,15 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--exec-border);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .materials-head h3 {
   margin: 0;
   font-size: 17px;
-  font-weight: 700;
-  color: #FFFFFF;
+  font-weight: 800;
+  color: var(--navy-900);
 }
 
 .std-badges {
@@ -840,98 +756,94 @@ a {
 }
 
 .std-badge {
-  padding: 4px 10px;
-  border-radius: 3px;
-  background: rgba(200, 155, 84, 0.15);
-  border: 1px solid rgba(200, 155, 84, 0.45);
-  color: #F3C98B;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: var(--navy-800);
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
 }
 
 .materials-grid {
-  margin-top: 20px;
+  margin-top: 18px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 18px;
 }
 
 .material-group-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brand-brass);
-  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 5px;
 }
 
 .material-group-list {
   margin: 0;
-  font-size: 13.8px;
-  color: var(--ink-light-muted);
-  line-height: 1.6;
+  font-size: 13.5px;
+  color: var(--ink-600);
+  line-height: 1.58;
 }
 
 .materials-note {
-  margin: 18px 0 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--exec-border);
-  font-size: 12.2px;
-  color: var(--ink-light-dim);
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #F1F5F9;
+  font-size: 12px;
+  color: var(--ink-500);
 }
 
 /* ==========================================================================
-   Seksi 03: Portofolio & Filter Kategori
+   Seksi 3: Proyek & Portofolio
    ========================================================================== */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   margin-bottom: 28px;
 }
 
 .filter-btn {
-  padding: 9px 18px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--rule);
-  background: var(--surface);
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-white);
   color: var(--ink-700);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 13.5px;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .filter-btn:hover {
-  border-color: var(--exec-dark);
-  color: var(--ink-900);
+  border-color: var(--navy-800);
+  color: var(--navy-900);
 }
 
 .filter-btn.is-active {
-  background: var(--exec-dark);
-  border-color: var(--exec-dark);
+  background: var(--navy-900);
+  border-color: var(--navy-900);
   color: #FFFFFF;
 }
 
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  gap: 22px;
 }
 
 .project-card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-md);
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-card);
   cursor: pointer;
-  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .project-card.is-hidden {
@@ -941,21 +853,20 @@ a {
 .project-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--brand-brass);
+  border-color: rgba(234, 76, 29, 0.4);
 }
 
 .card-media {
-  position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--exec-dark-2);
+  background: var(--navy-900);
 }
 
 .card-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s ease;
+  transition: transform 0.42s ease;
 }
 
 .project-card:hover .card-media img {
@@ -963,7 +874,7 @@ a {
 }
 
 .project-body {
-  padding: 22px 24px 24px;
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -979,50 +890,50 @@ a {
 
 .project-tag {
   padding: 4px 10px;
-  border-radius: 3px;
-  background: rgba(224, 49, 25, 0.1);
-  color: var(--brand-red);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .project-scope {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-500);
 }
 
 .project-title {
   margin: 0;
-  font-size: 18.5px;
+  font-size: 18px;
   font-weight: 800;
-  color: var(--ink-900);
-  line-height: 1.3;
+  color: var(--navy-900);
+  line-height: 1.32;
 }
 
 .project-desc {
-  margin: 10px 0 0;
-  font-size: 14.2px;
+  margin: 9px 0 0;
+  font-size: 14px;
   color: var(--ink-600);
-  line-height: 1.64;
+  line-height: 1.62;
   flex: 1;
 }
 
 .project-meta {
-  margin: 16px 0 0;
+  margin: 14px 0 0;
   padding-top: 12px;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   font-size: 12.8px;
   font-weight: 600;
   color: var(--ink-700);
 }
 
 /* ==========================================================================
-   Seksi 04: Legalitas & Sertifikasi + Dark Executive Action Bar
+   Seksi 4: Legalitas & Sertifikasi
    ========================================================================== */
 .legal-grid {
   display: grid;
@@ -1031,70 +942,66 @@ a {
 }
 
 .legal-card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--brand-brass);
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--navy-900);
   border-radius: var(--radius-md);
-  padding: 22px 20px;
-  box-shadow: var(--shadow-card);
+  padding: 20px 18px;
 }
 
 .legal-kicker {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-500);
+  color: var(--accent);
   margin-bottom: 6px;
 }
 
 .legal-title {
-  margin: 0 0 12px;
-  font-size: 16px;
+  margin: 0 0 10px;
+  font-size: 15.5px;
   font-weight: 800;
-  color: var(--ink-900);
+  color: var(--navy-900);
   line-height: 1.3;
 }
 
 .data-placeholder {
   display: inline-block;
   padding: 3px 9px;
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--warn-bg);
   border: 1px dashed var(--warn-border);
   color: var(--warn-text);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   margin-bottom: 10px;
 }
 
 .legal-desc {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13.4px;
   color: var(--ink-600);
   line-height: 1.56;
 }
 
 .verify-banner {
   margin-top: 28px;
-  background: var(--exec-dark);
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
   color: #FFFFFF;
-  border-radius: var(--radius-md);
-  border-left: 4px solid var(--brand-red);
-  padding: 28px 30px;
+  border-radius: var(--radius-lg);
+  padding: 26px 30px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  box-shadow: 0 18px 36px -18px rgba(17, 22, 34, 0.45);
+  box-shadow: 0 16px 34px -16px rgba(15, 35, 66, 0.45);
 }
 
 .verify-banner-text {
-  max-width: 640px;
+  max-width: 630px;
 }
 
 .verify-banner-text h3 {
@@ -1118,33 +1025,35 @@ a {
 }
 
 /* ==========================================================================
-   Seksi 05: FAQ Singkat
+   Seksi 5: FAQ Singkat
    ========================================================================== */
 .faq-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 900px;
+  max-width: 860px;
+  margin-inline: auto;
 }
 
 .faq-item {
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   overflow: hidden;
-  transition: border-color 0.18s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .faq-item[open] {
-  border-color: var(--exec-dark);
+  border-color: var(--navy-800);
+  box-shadow: var(--shadow-card);
 }
 
 .faq-q {
   list-style: none;
-  padding: 18px 22px;
-  font-size: 15.5px;
+  padding: 17px 22px;
+  font-size: 15.2px;
   font-weight: 700;
-  color: var(--ink-900);
+  color: var(--navy-900);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -1158,10 +1067,9 @@ a {
 
 .faq-q::after {
   content: "+";
-  font-family: var(--font-mono);
   font-size: 20px;
   font-weight: 500;
-  color: var(--brand-red);
+  color: var(--accent);
   flex-shrink: 0;
   transition: transform 0.2s ease;
 }
@@ -1171,10 +1079,10 @@ a {
 }
 
 .faq-a {
-  padding: 0 22px 20px;
-  font-size: 14.5px;
+  padding: 0 22px 18px;
+  font-size: 14.3px;
   color: var(--ink-600);
-  line-height: 1.68;
+  line-height: 1.66;
 }
 
 /* ==========================================================================
@@ -1188,7 +1096,7 @@ a {
 }
 
 .footer-main {
-  padding-block: clamp(48px, 6vw, 72px);
+  padding-block: clamp(48px, 6vw, 70px);
   display: grid;
   grid-template-columns: 1.35fr 0.85fr 1.15fr;
   gap: clamp(28px, 4.5vw, 60px);
@@ -1265,7 +1173,7 @@ a {
 }
 
 .footer-nav-list a:hover {
-  color: var(--brand-red);
+  color: var(--accent);
 }
 
 .footer-contact-list {
@@ -1295,7 +1203,7 @@ a {
 }
 
 .footer-contact-row a:hover {
-  color: var(--brand-red);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -1304,7 +1212,7 @@ a {
   margin-top: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--brand-red);
+  color: var(--accent);
 }
 
 .footer-bottom {
@@ -1349,7 +1257,7 @@ a {
   height: 44px;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: var(--exec-dark);
+  background: var(--navy-900);
   color: #FFFFFF;
   display: flex;
   align-items: center;
@@ -1358,7 +1266,7 @@ a {
   opacity: 0;
   pointer-events: none;
   transform: translateY(10px);
-  box-shadow: 0 10px 24px rgba(17, 22, 34, 0.35);
+  box-shadow: 0 10px 24px rgba(15, 35, 66, 0.35);
   transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.18s ease;
 }
 
@@ -1369,7 +1277,7 @@ a {
 }
 
 .fab-top-right:hover {
-  background: var(--brand-red);
+  background: var(--accent);
 }
 
 /* ==========================================================================
@@ -1379,7 +1287,7 @@ a {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(11, 15, 24, 0.88);
+  background: rgba(10, 22, 42, 0.88);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -1399,9 +1307,9 @@ a {
   position: relative;
   width: 100%;
   max-width: 920px;
-  background: var(--exec-dark-2);
-  border: 1px solid var(--exec-border);
-  border-radius: var(--radius-md);
+  background: var(--navy-900);
+  border: 1px solid var(--navy-border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
 }
@@ -1415,7 +1323,7 @@ a {
   height: 38px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(17, 22, 34, 0.85);
+  background: rgba(15, 35, 66, 0.85);
   color: #FFFFFF;
   font-size: 24px;
   line-height: 1;
@@ -1423,15 +1331,15 @@ a {
 }
 
 .lightbox-close:hover {
-  background: var(--brand-red);
-  border-color: var(--brand-red);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .lightbox-img {
   width: 100%;
   max-height: 70vh;
   object-fit: contain;
-  background: #0B0F18;
+  background: #081325;
 }
 
 .lightbox-caption {
@@ -1456,8 +1364,8 @@ a {
    ========================================================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(18px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -1485,8 +1393,7 @@ a {
   .filter-bar,
   .hero-actions,
   .legal-actions,
-  .lightbox,
-  .service-zoom-pill {
+  .lightbox {
     display: none !important;
   }
   .print-letterhead {
@@ -1494,7 +1401,7 @@ a {
     align-items: center;
     gap: 14px;
     padding-block: 14px;
-    border-bottom: 2px solid #111827;
+    border-bottom: 2px solid #0F2342;
     margin-bottom: 18px;
   }
   .print-letterhead-title {
@@ -1505,38 +1412,32 @@ a {
     font-size: 11px;
     color: #374151;
   }
-  .hero,
-  .section-dark,
+  .hero-split,
+  .hero-left,
+  .section-navy,
   .verify-banner {
     background: #FFFFFF !important;
     color: #111827 !important;
-    border-color: #D1D5DB !important;
-  }
-  .hero-bg,
-  .hero-scrim {
-    display: none !important;
   }
   .hero-title,
-  .hero-title span,
   .hero-lead,
-  .hero-pillar-text,
-  .section-dark .section-title,
-  .section-dark .section-desc,
+  .hero-stat-val,
+  .hero-stat-lbl,
+  .section-navy .section-title,
+  .section-navy .section-desc,
   .pillar-card h3,
   .pillar-card p,
   .step-card h3,
   .step-card p,
-  .materials-head h3,
-  .material-group-list,
   .verify-banner-text h3,
   .verify-banner-text p {
     color: #111827 !important;
   }
+  .hero-stat-box,
   .pillar-card,
-  .step-card,
-  .materials-panel {
-    background: #F9FAFB !important;
-    border-color: #D1D5DB !important;
+  .step-card {
+    background: #F8FAFC !important;
+    border-color: #CBD5E1 !important;
   }
   .reveal {
     opacity: 1 !important;
@@ -1547,27 +1448,34 @@ a {
 /* ==========================================================================
    Responsive Breakpoints (Desktop, Tablet, Mobile)
    ========================================================================== */
-@media (max-width: 1024px) {
-  .hero-strip-grid {
+@media (max-width: 1140px) {
+  .services-row {
     grid-template-columns: repeat(2, 1fr);
   }
-  .hero-pillar {
-    padding: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  .nav-phone {
+    display: none;
   }
-  .hero-pillar:nth-child(2n) {
-    border-right: none;
+}
+
+@media (max-width: 980px) {
+  .hero-split {
+    grid-template-columns: 1fr;
   }
-  .hero-pillar:first-child {
-    padding-left: 0;
+  .hero-left {
+    justify-content: flex-start;
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
   }
-  .hero-pillar:nth-child(3) {
-    padding-left: 0;
+  .hero-left-inner {
+    max-width: 100%;
+  }
+  .hero-right {
+    aspect-ratio: 16 / 9;
+    min-height: 260px;
   }
   .pillars-grid {
     grid-template-columns: 1fr;
   }
-  .workflow-strip,
+  .workflow-grid,
   .materials-grid,
   .legal-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1584,7 +1492,6 @@ a {
   .nav-toggle {
     display: inline-flex;
   }
-  .services-grid,
   .portfolio-grid {
     grid-template-columns: 1fr;
   }
@@ -1595,21 +1502,20 @@ a {
     --navbar-height: 68px;
   }
   .brand-title {
-    font-size: 12.5px;
+    font-size: 12.8px;
   }
   .brand-sub {
     font-size: 9px;
   }
-  .hero-strip-grid,
-  .workflow-strip,
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+  .services-row,
+  .workflow-grid,
   .materials-grid,
   .legal-grid,
   .footer-main {
     grid-template-columns: 1fr;
-  }
-  .hero-pillar {
-    padding: 14px 0 !important;
-    border-right: none;
   }
   .verify-banner {
     padding: 22px 20px;
