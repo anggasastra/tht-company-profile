@@ -1,63 +1,49 @@
 /* ==========================================================================
-   Design System Tajam & Berkarisma — CV. Tri Hasta Tunggalindo
-   Dark-Contrast Industrial Engineering Theme (Tidak Dominan Putih)
+   Kandidat 1 — Konsep Nomor 2: Modern Swiss Engineering Editorial
+   CV. Tri Hasta Tunggalindo (MEP, Instalatir Listrik, Genset & Automation)
    ========================================================================== */
 
 :root {
-  /* Palet Warna Resmi & Industrial Engineering */
-  --brand-navy: #0B1528;
-  --brand-navy-mid: #12213D;
-  --brand-navy-soft: #1B365D;
-  --brand-blue: #1565F5;
-  --brand-sky: #38BDF8;
+  /* Palet Swiss Editorial — Warm Alabaster, Deep Slate & Aksen THT */
+  --canvas: #F7F6F2;
+  --canvas-alt: #EFECE5;
+  --surface: #FFFFFF;
+  --ink-900: #141C2B;
+  --ink-700: #2C3748;
+  --ink-600: #525E70;
+  --ink-500: #6E7A8A;
+
+  /* Garis Arsitektural Tipis & Tegas */
+  --rule: #DDD8CE;
+  --rule-strong: #141C2B;
+
+  /* Aksen Resmi CV. Tri Hasta Tunggalindo */
   --brand-red: #E03119;
-  --brand-wa: #16A34A;
-  --brand-wa-hover: #15803D;
-
-  /* Permukaan Kontras (Steel & Deep Navy — Bukan Dominan Putih) */
-  --bg-dark: #071020;
-  --bg-dark-sec: #0B1528;
-  --bg-dark-card: #111F38;
-  --bg-steel: #E8EEF5;
-  --bg-steel-alt: #EDF2F8;
-  --surface-light: #F8FAFC;
-  --white: #FFFFFF;
-
-  /* Garis & Border Tajam */
-  --line-light: #CBD5E1;
-  --line-subtle: #DCE4EE;
-  --line-dark: rgba(148, 163, 184, 0.18);
-  --line-dark-strong: rgba(148, 163, 184, 0.3);
-
-  /* Tipografi */
-  --ink-900: #0B1324;
-  --ink-700: #273449;
-  --ink-600: #475569;
-  --ink-500: #64748B;
-  --ink-on-dark: #F1F5F9;
-  --ink-on-dark-muted: #94A3B8;
+  --brand-red-hover: #C22712;
+  --brand-blue: #1565F5;
+  --brand-navy: #141C2B;
+  --brand-wa: #25D366;
+  --brand-wa-hover: #1EBE5D;
 
   /* Penanda Data Belum Diisi */
-  --warn-text: #FBBF24;
-  --warn-bg: rgba(245, 158, 11, 0.12);
-  --warn-border: rgba(245, 158, 11, 0.38);
+  --warn-text: #9A3412;
+  --warn-bg: #FEF3C7;
+  --warn-border: #F59E0B;
 
-  /* Bentuk Tajam & Elegan */
-  --radius-lg: 12px;
-  --radius-md: 8px;
-  --radius-sm: 6px;
-  --shadow-card: 0 2px 4px rgba(7, 16, 32, 0.06), 0 14px 30px -16px rgba(7, 16, 32, 0.16);
-  --shadow-hover: 0 8px 18px rgba(7, 16, 32, 0.1), 0 22px 40px -16px rgba(7, 16, 32, 0.24);
-  --shadow-dark-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  /* Bentuk Tajam Editorial */
+  --radius-md: 4px;
+  --radius-sm: 3px;
+  --shadow-soft: 0 12px 32px -16px rgba(20, 28, 43, 0.16);
+  --shadow-hover: 0 18px 40px -18px rgba(20, 28, 43, 0.24);
 
-  /* Font Family */
+  /* Tipografi */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Layout & Gutter Responsif untuk Semua Ukuran Layar & Form Factor */
-  --container-max: 1220px;
-  --gutter: clamp(16px, 4.5vw, 52px);
-  --navbar-height: 74px;
+  /* Layout & Gutter Responsif Semua Layar */
+  --container-max: 1260px;
+  --gutter: clamp(16px, 4.5vw, 56px);
+  --navbar-height: 76px;
 }
 
 *, *::before, *::after {
@@ -69,14 +55,14 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  background: var(--bg-dark);
+  background: var(--canvas);
 }
 
 body {
   margin: 0;
   padding-top: var(--navbar-height);
   font-family: var(--font-sans);
-  background: var(--bg-dark);
+  background: var(--canvas);
   color: var(--ink-900);
   line-height: 1.62;
   overflow-x: clip;
@@ -86,7 +72,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: calc(var(--navbar-height) + 8px);
+  scroll-margin-top: calc(var(--navbar-height) + 12px);
 }
 
 img, svg {
@@ -99,7 +85,6 @@ a {
   text-decoration: none;
 }
 
-/* Container Responsif (HP 320px, Notch Landscape, Tablet, Laptop, Ultrawide) */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -108,7 +93,7 @@ a {
 }
 
 /* ==========================================================================
-   Navbar Fixed Dark Glass + Scroll Progress Bar
+   Navbar Sticky Swiss Editorial (Tanpa Tombol Hubungi Kami Dobel)
    ========================================================================== */
 .navbar {
   position: fixed;
@@ -116,31 +101,25 @@ a {
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(7, 16, 32, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line-dark);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  background: rgba(247, 246, 242, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+  transition: box-shadow 0.22s ease, background-color 0.22s ease;
 }
 
 .navbar.is-scrolled {
-  background: rgba(7, 16, 32, 0.96);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
-}
-
-.brand-accent-bar {
-  height: 3px;
-  width: 100%;
-  background: linear-gradient(90deg, var(--brand-red) 0%, var(--brand-red) 18%, var(--brand-blue) 18%, var(--brand-sky) 100%);
+  background: rgba(247, 246, 242, 0.98);
+  box-shadow: 0 8px 24px -14px rgba(20, 28, 43, 0.16);
 }
 
 .scroll-progress {
   position: absolute;
   left: 0;
-  bottom: 0;
+  bottom: -1px;
   height: 2px;
   width: 0%;
-  background: linear-gradient(90deg, var(--brand-red), var(--brand-blue), var(--brand-sky));
+  background: linear-gradient(90deg, var(--brand-red), var(--brand-blue));
   transition: width 0.08s linear;
   pointer-events: none;
 }
@@ -150,7 +129,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 71px;
+  min-height: var(--navbar-height);
 }
 
 .brand-wrap {
@@ -161,16 +140,12 @@ a {
 }
 
 .brand-logo {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .brand-logo img {
@@ -184,10 +159,10 @@ a {
 }
 
 .brand-title {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 800;
-  letter-spacing: 0.02em;
-  color: var(--white);
+  letter-spacing: 0.03em;
+  color: var(--ink-900);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -195,9 +170,12 @@ a {
 }
 
 .brand-sub {
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10px;
   font-weight: 600;
-  color: var(--ink-on-dark-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-500);
   margin-top: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -207,28 +185,43 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 26px;
 }
 
 .nav-link {
   position: relative;
-  padding: 6px 2px;
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: #CBD5E1;
-  transition: color 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 0;
+  color: var(--ink-600);
+  transition: color 0.16s ease;
   white-space: nowrap;
 }
 
-.nav-link:hover,
-.nav-link:focus-visible {
-  color: var(--white);
+.nav-link-num {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink-500);
+  letter-spacing: 0.05em;
 }
 
-.nav-link.is-active {
-  color: var(--white);
+.nav-link-label {
+  font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.is-active {
+  color: var(--ink-900);
+}
+
+.nav-link.is-active .nav-link-num {
+  color: var(--brand-red);
 }
 
 .nav-link.is-active::after {
@@ -248,18 +241,17 @@ a {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--line-dark-strong);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--white);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-900);
   cursor: pointer;
 }
 
 .mobile-menu {
   display: none;
-  border-top: 1px solid var(--line-dark);
-  background: var(--bg-dark-sec);
-  padding: 14px var(--gutter) 18px;
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+  border-top: 1px solid var(--rule);
+  background: var(--canvas);
+  padding: 14px var(--gutter) 20px;
 }
 
 .mobile-menu.is-open {
@@ -273,36 +265,34 @@ a {
 }
 
 .mobile-nav-list a {
-  padding: 11px 12px;
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  font-weight: 600;
-  color: #E2E8F0;
-}
-
-.mobile-nav-list a:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--white);
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-900);
 }
 
 /* ==========================================================================
-   Tombol (Tajam & Berkarisma)
+   Tombol Tajam Swiss Editorial
    ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 22px;
+  gap: 10px;
+  padding: 13px 24px;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   line-height: 1.2;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
   white-space: nowrap;
 }
 
@@ -310,139 +300,102 @@ a {
   transform: translateY(1px);
 }
 
-.btn-lg {
-  padding: 14px 26px;
-  font-size: 14.5px;
-}
-
-.btn-accent {
+.btn-red {
   background: var(--brand-red);
-  color: var(--white);
-  box-shadow: 0 8px 22px -6px rgba(224, 49, 25, 0.55);
+  color: var(--surface);
 }
 
-.btn-accent:hover {
-  background: #C62813;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px -6px rgba(224, 49, 25, 0.65);
+.btn-red:hover {
+  background: var(--brand-red-hover);
+  transform: translateY(-1px);
 }
 
-.btn-ghost-hero {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--white);
-  border-color: rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(8px);
+.btn-dark {
+  background: var(--ink-900);
+  color: var(--surface);
 }
 
-.btn-ghost-hero:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: var(--white);
-  transform: translateY(-2px);
+.btn-dark:hover {
+  background: #233047;
+  transform: translateY(-1px);
 }
 
-.btn-outline-dark {
+.btn-outline {
   background: transparent;
-  color: var(--white);
-  border-color: rgba(148, 163, 184, 0.45);
+  color: var(--ink-900);
+  border-color: var(--ink-900);
 }
 
-.btn-outline-dark:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--white);
-}
-
-.btn-white {
-  background: var(--white);
-  color: var(--brand-navy);
-}
-
-.btn-white:hover {
-  background: #E2E8F0;
-  transform: translateY(-1px);
-}
-
-.btn-wa-inline {
-  background: var(--brand-wa);
-  color: var(--white);
-  box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.5);
-}
-
-.btn-wa-inline:hover {
-  background: var(--brand-wa-hover);
-  transform: translateY(-1px);
+.btn-outline:hover {
+  background: var(--ink-900);
+  color: var(--surface);
 }
 
 /* ==========================================================================
-   Section & Ritme Warna Gelap <-> Steel (Anti-Monoton Putih)
+   Section Utilities & Typographic Hierarchy
    ========================================================================== */
 .section {
-  padding: clamp(60px, 7vw, 92px) 0;
-  position: relative;
+  padding: clamp(64px, 7.5vw, 96px) 0;
+  border-top: 1px solid var(--rule);
 }
 
-.section-steel {
-  background: var(--bg-steel);
-  color: var(--ink-900);
-  border-top: 1px solid var(--line-subtle);
-  border-bottom: 1px solid var(--line-subtle);
+.section-alt {
+  background: var(--canvas-alt);
 }
 
-.section-dark {
-  background: var(--bg-dark-sec);
-  color: var(--ink-on-dark);
-  background-image:
-    radial-gradient(680px 340px at 92% 8%, rgba(21, 101, 245, 0.12), transparent 70%),
-    radial-gradient(520px 260px at 6% 92%, rgba(224, 49, 25, 0.08), transparent 70%);
+.section-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 4vw, 48px);
 }
 
 .section-head {
   max-width: 720px;
-  margin-bottom: clamp(32px, 4vw, 48px);
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  font-family: var(--font-mono);
   font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--brand-blue);
   margin-bottom: 12px;
 }
 
-.section-dark .eyebrow {
-  color: var(--brand-sky);
-}
-
-.eyebrow-bar {
-  width: 24px;
-  height: 2px;
-  background: var(--brand-red);
-}
-
 .section-title {
   margin: 0 0 12px;
-  font-size: clamp(26px, 3.4vw, 38px);
-  font-weight: 800;
-  letter-spacing: -0.028em;
-  line-height: 1.15;
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
   color: var(--ink-900);
-}
-
-.section-dark .section-title {
-  color: var(--white);
 }
 
 .section-desc {
   margin: 0;
   font-size: 15.5px;
   color: var(--ink-600);
+  max-width: 620px;
 }
 
-.section-dark .section-desc {
-  color: var(--ink-on-dark-muted);
+.section-meta-link {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+  border-bottom: 1px solid var(--ink-900);
+  padding-bottom: 3px;
+}
+
+.section-meta-link:hover {
+  color: var(--brand-red);
+  border-color: var(--brand-red);
 }
 
 .mono {
@@ -453,951 +406,316 @@ a {
 .data-placeholder {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: 3px;
   background: var(--warn-bg);
   border: 1px dashed var(--warn-border);
   color: var(--warn-text);
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 /* ==========================================================================
-   Hero Banner Full-Bleed MEP dengan Parallax Scroll
+   Hero Section — Modern Swiss Engineering Editorial (Asimetris & Lapang)
    ========================================================================== */
 .hero {
-  position: relative;
-  min-height: clamp(560px, 78vh, 720px);
-  display: flex;
+  padding: clamp(48px, 6vw, 84px) 0 clamp(56px, 6.5vw, 84px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: center;
-  padding: clamp(56px, 7vw, 88px) 0 clamp(52px, 6vw, 76px);
-  overflow: hidden;
-  background: var(--bg-dark);
-  color: var(--white);
-}
-
-.hero-bg-wrap {
-  position: absolute;
-  inset: -8% 0;
-  z-index: 0;
-  will-change: transform;
-}
-
-.hero-bg-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: contrast(1.06) saturate(1.05);
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(102deg, rgba(6, 13, 27, 0.94) 0%, rgba(10, 22, 46, 0.84) 48%, rgba(10, 22, 46, 0.48) 100%),
-    linear-gradient(180deg, rgba(7, 16, 32, 0.35) 0%, rgba(7, 16, 32, 0.92) 100%);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-}
-
-.hero-main {
-  max-width: 720px;
-  margin-bottom: clamp(36px, 5vw, 54px);
 }
 
 .hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
-  border-left: 3px solid var(--brand-red);
-  background: rgba(15, 29, 54, 0.72);
-  backdrop-filter: blur(8px);
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brand-sky);
-  margin-bottom: 20px;
+  color: var(--brand-blue);
+  margin-bottom: 18px;
 }
 
 .hero-title {
-  margin: 0 0 18px;
-  font-size: clamp(32px, 5vw, 56px);
+  margin: 0 0 22px;
+  font-size: clamp(34px, 4.8vw, 58px);
   font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  color: var(--white);
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
-}
-
-.hero-title .accent {
-  color: var(--brand-sky);
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  text-transform: uppercase;
+  color: var(--ink-900);
 }
 
 .hero-lead {
-  margin: 0 0 30px;
-  font-size: clamp(15.5px, 1.4vw, 17.5px);
+  margin: 0 0 28px;
+  font-size: 15.5px;
   line-height: 1.7;
-  color: #CBD5E1;
-  max-width: 630px;
+  color: var(--ink-600);
+  max-width: 520px;
 }
 
 .hero-lead strong {
-  color: var(--white);
+  color: var(--ink-900);
 }
 
-.hero-cta {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* Strip 4 Kompetensi Inti Dark Glass */
-.hero-highlights {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
   gap: 14px;
+  margin-bottom: 28px;
 }
 
-.highlight-card {
-  background: rgba(11, 21, 40, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-top: 2px solid var(--brand-blue);
-  border-radius: var(--radius-md);
-  padding: 18px 18px 20px;
-  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
-}
-
-.highlight-card:hover {
-  transform: translateY(-4px);
-  background: rgba(17, 31, 56, 0.92);
-  border-top-color: var(--brand-red);
-}
-
-.highlight-kicker {
-  font-size: 10.5px;
-  font-weight: 800;
+.hero-specs {
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  letter-spacing: 0.11em;
-  color: var(--brand-sky);
+  color: var(--ink-500);
+  line-height: 1.7;
+}
+
+.hero-figure {
+  margin: 0;
+}
+
+.hero-photo-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-900);
+  aspect-ratio: 16 / 10.5;
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-photo-frame:hover img {
+  transform: scale(1.03);
+}
+
+.hero-figcaption {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+/* ==========================================================================
+   Seksi Layanan — Asymmetric Photo-First Swiss Bento Grid (Tanpa Kotak Kaku)
+   ========================================================================== */
+.bento-services {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(240px, auto);
+  gap: 16px;
+}
+
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-900);
+  color: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 260px;
+  cursor: zoom-in;
+}
+
+.bento-card--tall {
+  grid-column: span 6;
+  grid-row: span 2;
+  min-height: 536px;
+}
+
+.bento-card--wide {
+  grid-column: span 6;
+}
+
+.bento-card--half {
+  grid-column: span 3;
+}
+
+.bento-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover .bento-bg {
+  transform: scale(1.05);
+}
+
+.bento-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 28, 43, 0.08) 25%, rgba(20, 28, 43, 0.88) 100%);
+  pointer-events: none;
+}
+
+.bento-content {
+  position: relative;
+  z-index: 2;
+  padding: 22px 24px;
+}
+
+.bento-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #E2E8F0;
   margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.highlight-title {
+.bento-code span {
+  color: var(--brand-red);
+}
+
+.bento-title {
   margin: 0 0 6px;
-  font-size: 15.5px;
+  font-size: clamp(17px, 1.8vw, 22px);
   font-weight: 800;
-  color: var(--white);
-  line-height: 1.3;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--surface);
 }
 
-.highlight-desc {
+.bento-desc {
   margin: 0;
   font-size: 13px;
   color: #CBD5E1;
   line-height: 1.5;
 }
 
-/* ==========================================================================
-   Kartu Layanan (Tajam, Berfoto, Steel Section)
-   ========================================================================== */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.card-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--bg-dark);
-}
-
-.card-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.service-card,
-.project-card {
-  background: var(--surface-light);
-  border: 1px solid var(--line-light);
-  border-radius: var(--radius-lg);
-  padding: 0;
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
-}
-
-.service-card::before,
-.project-card::before {
-  content: "";
+.bento-zoom-hint {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--brand-red), var(--brand-blue));
+  top: 14px;
+  right: 14px;
   z-index: 2;
+  padding: 4px 10px;
+  background: rgba(20, 28, 43, 0.78);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   opacity: 0;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.2s ease;
 }
 
-.service-card:hover,
-.project-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
-  border-color: var(--brand-navy-soft);
-}
-
-.service-card:hover::before,
-.project-card:hover::before {
+.bento-card:hover .bento-zoom-hint {
   opacity: 1;
 }
 
-.service-card:hover .card-media img,
-.project-card:hover .card-media img {
-  transform: scale(1.05);
+/* ==========================================================================
+   Keunggulan, Alur Kerja 4 Langkah & Standar Material (Editorial Lines)
+   ========================================================================== */
+.editorial-3col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2px solid var(--ink-900);
+  margin-bottom: 44px;
 }
 
-.service-body,
-.project-body {
-  padding: 24px 26px 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
+.editorial-col {
+  padding: 26px 24px 26px 0;
+  border-bottom: 1px solid var(--rule);
 }
 
-.service-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.editorial-col + .editorial-col {
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
 }
 
-.service-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background: var(--brand-navy);
-  color: var(--brand-sky);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.section-dark .service-icon {
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  color: var(--brand-sky);
-}
-
-.service-num {
+.editorial-num {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--brand-red);
+  margin-bottom: 10px;
 }
 
-.service-title {
-  margin: 0;
-  font-size: 19.5px;
+.editorial-col h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ink-900);
 }
 
-.service-desc {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--ink-600);
-}
-
-.service-points {
-  margin: 4px 0 0;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--line-subtle);
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 13.5px;
-  color: var(--ink-700);
-}
-
-.service-points li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-}
-
-.service-points li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  background: var(--brand-red);
-  margin-top: 8px;
-  flex-shrink: 0;
-}
-
-/* ==========================================================================
-   Keunggulan & Alur Kerja (Deep Navy Dark Section)
-   ========================================================================== */
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 36px;
-}
-
-.pillar-card {
-  background: var(--bg-dark-card);
-  border: 1px solid var(--line-dark);
-  border-left: 3px solid var(--brand-blue);
-  border-radius: var(--radius-md);
-  padding: 26px;
-  box-shadow: var(--shadow-dark-card);
-  transition: transform 0.22s ease, border-left-color 0.22s ease;
-}
-
-.pillar-card:hover {
-  transform: translateY(-4px);
-  border-left-color: var(--brand-red);
-}
-
-.pillar-card h3 {
-  margin: 16px 0 8px;
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--white);
-}
-
-.pillar-card p {
+.editorial-col p {
   margin: 0;
   font-size: 14px;
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-600);
 }
 
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
+  margin-bottom: 40px;
 }
 
-.step-card {
-  background: rgba(17, 31, 56, 0.7);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius-md);
+.step-item {
+  background: var(--surface);
+  border: 1px solid var(--rule);
   padding: 22px 20px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.step-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(56, 189, 248, 0.45);
 }
 
 .step-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--brand-red), #B91C1C);
-  color: var(--white);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
-  margin-bottom: 14px;
+  color: var(--brand-blue);
+  margin-bottom: 10px;
 }
 
-.step-card h3 {
+.step-item h3 {
   margin: 0 0 6px;
   font-size: 15.5px;
-  font-weight: 700;
-  color: var(--white);
-}
-
-.step-card p {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--ink-on-dark-muted);
-}
-
-/* ==========================================================================
-   Portofolio Pekerjaan dengan Filter Kategori
-   ========================================================================== */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 28px;
-}
-
-.filter-btn {
-  padding: 9px 18px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-light);
-  background: var(--surface-light);
-  color: var(--ink-700);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.filter-btn:hover {
-  border-color: var(--brand-navy);
-  color: var(--brand-navy);
-}
-
-.filter-btn.is-active {
-  background: var(--brand-navy);
-  border-color: var(--brand-navy);
-  color: var(--white);
-}
-
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.project-card.is-hidden {
-  display: none;
-}
-
-.project-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.project-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 4px;
-  background: var(--brand-navy);
-  color: var(--brand-sky);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.project-scope {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-500);
-}
-
-.project-title {
-  margin: 0;
-  font-size: 18px;
   font-weight: 800;
   color: var(--ink-900);
-  line-height: 1.3;
 }
 
-.project-desc {
+.step-item p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--ink-600);
 }
 
-.project-meta {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--brand-navy-soft);
-  margin: 4px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--line-subtle);
-}
-
-/* ==========================================================================
-   Legalitas & Sertifikasi (Deep Navy Dark) + Tombol Validasi QR Sekunder
-   ========================================================================== */
-.legal-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.legal-card {
-  background: var(--bg-dark-card);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius-md);
-  padding: 22px 20px;
-  box-shadow: var(--shadow-dark-card);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.legal-kicker {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--brand-sky);
-}
-
-.legal-title {
-  margin: 0;
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--white);
-}
-
-.legal-desc {
-  margin: 0;
-  font-size: 13px;
-  color: var(--ink-on-dark-muted);
-}
-
-.verify-footnote {
-  margin-top: 28px;
-  background: rgba(17, 31, 56, 0.72);
-  border: 1px solid var(--line-dark-strong);
-  border-radius: var(--radius-md);
-  padding: 20px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.verify-footnote-text h3 {
-  margin: 0 0 4px;
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--white);
-}
-
-.verify-footnote-text p {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--ink-on-dark-muted);
-  max-width: 640px;
-}
-
-/* ==========================================================================
-   Kontak & Lokasi Kantor (Steel Section + Dark CTA Panel)
-   ========================================================================== */
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: 24px;
-  align-items: stretch;
-}
-
-.contact-card {
-  background: var(--surface-light);
-  border: 1px solid var(--line-light);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.contact-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.contact-ico {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-sm);
-  background: var(--brand-navy);
-  color: var(--brand-sky);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.contact-label {
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-500);
-  margin-bottom: 3px;
-}
-
-.contact-value {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--ink-900);
-  word-break: break-word;
-}
-
-.contact-value a {
-  color: var(--brand-navy-soft);
-}
-
-.contact-value a:hover {
-  color: var(--brand-blue);
-  text-decoration: underline;
-}
-
-.map-link-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 2px;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--brand-navy);
-  color: var(--white) !important;
-  font-size: 13px;
-  font-weight: 700;
-  transition: background-color 0.16s ease, transform 0.16s ease;
-}
-
-.map-link-btn:hover {
-  background: var(--brand-blue);
-  text-decoration: none !important;
-  transform: translateY(-1px);
-}
-
-.cta-panel {
-  background: linear-gradient(145deg, var(--brand-navy) 0%, #0E2344 100%);
-  color: var(--white);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--shadow-hover);
-}
-
-.cta-panel::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--brand-red) 0%, var(--brand-red) 30%, var(--brand-sky) 30%, var(--brand-blue) 100%);
-}
-
-.cta-panel h3 {
-  margin: 0 0 10px;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.22;
-}
-
-.cta-panel p {
-  margin: 0;
-  font-size: 14.5px;
-  color: #CBD5E1;
-}
-
-.cta-panel-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-/* ==========================================================================
-   Footer Resmi (Deep Charcoal Navy)
-   ========================================================================== */
-.site-footer {
-  margin-top: auto;
-  background: #050B16;
-  border-top: 1px solid var(--line-dark);
-  padding: 28px 0;
-  color: var(--ink-on-dark-muted);
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  font-size: 13px;
-}
-
-.footer-inner strong {
-  color: var(--white);
-}
-
-.footer-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.footer-links a {
-  color: #CBD5E1;
-  font-weight: 600;
-  transition: color 0.15s ease;
-}
-
-.footer-links a:hover {
-  color: var(--brand-sky);
-}
-
-/* ==========================================================================
-   Animasi Scroll Dinamis, Aksesibilitas & Tombol Mengambang WhatsApp (Tunggal)
-   ========================================================================== */
-.skip-link {
-  position: fixed;
-  top: -100px;
-  left: 16px;
-  z-index: 200;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--brand-red);
-  color: var(--white);
-  font-size: 13.5px;
-  font-weight: 700;
-  transition: top 0.15s ease;
-}
-
-.skip-link:focus {
-  top: 14px;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--brand-sky);
-  outline-offset: 2px;
-}
-
-/* Directional Scroll-Reveal Animations */
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0);
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal.reveal-left {
-  transform: translate3d(-28px, 0, 0);
-}
-
-.reveal.reveal-right {
-  transform: translate3d(28px, 0, 0);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .reveal,
-  .reveal.reveal-left,
-  .reveal.reveal-right,
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .fab-wa::after {
-    animation: none;
-  }
-}
-
-/* Floating Action Stack (1 Tombol Hubungi Kami via WhatsApp + Back-to-Top) */
-.fab-stack {
-  position: fixed;
-  right: max(18px, env(safe-area-inset-right));
-  bottom: max(18px, env(safe-area-inset-bottom));
-  z-index: 95;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.fab-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-  border: 1px solid transparent;
-  box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.45);
-  transition: transform 0.2s ease, opacity 0.22s ease, background-color 0.16s ease;
-}
-
-.fab-btn:hover {
-  transform: translateY(-2px);
-}
-
-.fab-top {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  background: var(--bg-dark-card);
-  color: var(--white);
-  border-color: var(--line-dark-strong);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-}
-
-.fab-top.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.fab-wa {
-  position: relative;
-  height: 50px;
-  padding: 0 20px;
-  background: var(--brand-wa);
-  color: var(--white);
-}
-
-.fab-wa:hover {
-  background: var(--brand-wa-hover);
-}
-
-.fab-wa::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 999px;
-  border: 2px solid rgba(34, 197, 94, 0.55);
-  animation: waPulse 2.4s ease-out infinite;
-  pointer-events: none;
-}
-
-@keyframes waPulse {
-  0% {
-    transform: scale(0.98);
-    opacity: 0.8;
-  }
-  70% {
-    transform: scale(1.12);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.12);
-    opacity: 0;
-  }
-}
-
-/* ==========================================================================
-   Responsif Multi-Form-Factor (320px HP -> Tablet -> Laptop -> Ultrawide)
-   ========================================================================== */
-@media (max-width: 1080px) {
-  .hero-highlights,
-  .steps-grid,
-  .legal-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 900px) {
-  .contact-grid,
-  .pillars-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .nav-links {
-    display: none;
-  }
-
-  .nav-toggle {
-    display: inline-flex;
-  }
-}
-
-@media (max-width: 720px) {
-  .services-grid,
-  .portfolio-grid,
-  .steps-grid,
-  .legal-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .service-body,
-  .project-body,
-  .contact-card,
-  .cta-panel {
-    padding: 20px;
-  }
-}
-
-@media (max-width: 540px) {
-  .hero-highlights {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-cta .btn,
-  .cta-panel-actions .btn,
-  .verify-footnote .btn {
-    width: 100%;
-  }
-
-  .fab-wa {
-    height: 48px;
-    padding: 0 16px;
-    font-size: 13px;
-  }
-}
-
-/* ==========================================================================
-   Improvement Pack: Standar Material, Lightbox Foto, FAQ Accordion, Print PDF
-   ========================================================================== */
+/* Standar Teknis & Referensi Material Proyek (Teks Aman Tanpa Logo Merek) */
 .materials-box {
-  margin-top: 32px;
-  background: rgba(17, 31, 56, 0.78);
-  border: 1px solid var(--line-dark-strong);
-  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--ink-900);
   padding: 26px;
 }
 
@@ -1412,9 +730,9 @@ button:focus-visible {
 
 .materials-head h3 {
   margin: 0;
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 800;
-  color: var(--white);
+  color: var(--ink-900);
 }
 
 .std-badges {
@@ -1425,87 +743,473 @@ button:focus-visible {
 
 .std-badge {
   padding: 4px 10px;
-  border-radius: 4px;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  color: var(--brand-sky);
+  background: var(--canvas-alt);
+  border: 1px solid var(--rule);
+  color: var(--ink-900);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .materials-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.material-group {
-  background: rgba(7, 16, 32, 0.55);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius-sm);
-  padding: 14px 16px;
+  gap: 16px;
 }
 
 .material-group-label {
-  font-size: 11px;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--brand-sky);
-  margin-bottom: 6px;
+  color: var(--brand-blue);
+  margin-bottom: 5px;
 }
 
 .material-group-list {
   margin: 0;
   font-size: 13px;
-  color: #E2E8F0;
-  line-height: 1.5;
+  color: var(--ink-600);
+  line-height: 1.55;
 }
 
 .materials-note {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
   font-size: 12px;
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-500);
 }
 
-/* Zoomable Card Media + Lightbox Modal */
-.card-media {
-  cursor: zoom-in;
+/* ==========================================================================
+   Portofolio Pekerjaan dengan Filter Kategori
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
 }
 
-.card-media::after {
-  content: "Perbesar";
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  padding: 5px 10px;
-  border-radius: 4px;
-  background: rgba(7, 16, 32, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--white);
+.filter-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-600);
+  font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--ink-900);
+  color: var(--ink-900);
+}
+
+.filter-btn.is-active {
+  background: var(--ink-900);
+  border-color: var(--ink-900);
+  color: var(--surface);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--ink-900);
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ink-900);
+  cursor: zoom-in;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .card-media img {
+  transform: scale(1.04);
+}
+
+.card-media::after {
+  content: "PERBESAR";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 9px;
+  background: rgba(20, 28, 43, 0.84);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease;
   pointer-events: none;
 }
 
-.service-card:hover .card-media::after,
 .project-card:hover .card-media::after {
   opacity: 1;
-  transform: translateY(0);
 }
 
+.project-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.project-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-red);
+}
+
+.project-scope {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-500);
+  text-transform: uppercase;
+}
+
+.project-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+  line-height: 1.28;
+}
+
+.project-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-600);
+}
+
+.project-meta {
+  margin: auto 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+/* ==========================================================================
+   Legalitas, Unduh Profil PDF & Validasi QR Sekunder
+   ========================================================================== */
+.legal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.legal-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink-900);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legal-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-blue);
+}
+
+.legal-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.legal-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-600);
+}
+
+.verify-footnote {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.verify-footnote-text h3 {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.verify-footnote-text p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-600);
+  max-width: 620px;
+}
+
+.legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   FAQ Accordion (5 Pertanyaan Umum)
+   ========================================================================== */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--ink-900);
+  max-width: 900px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq-q {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-900);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-q::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-900);
+  flex-shrink: 0;
+}
+
+.faq-item[open] .faq-q::after {
+  content: "−";
+  color: var(--brand-red);
+}
+
+.faq-a {
+  padding: 0 4px 20px;
+  font-size: 14.5px;
+  color: var(--ink-600);
+  line-height: 1.68;
+  max-width: 780px;
+}
+
+/* ==========================================================================
+   Footer Korporat 3 Kolom (Mengikuti Referensi Pengguna)
+   ========================================================================== */
+.site-footer {
+  margin-top: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-900);
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 64px);
+  padding: clamp(48px, 6vw, 72px) 0 clamp(36px, 4.5vw, 52px);
+}
+
+.footer-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.footer-brand-lockup img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-brand-divider {
+  width: 1.5px;
+  height: 54px;
+  background: var(--ink-700);
+  flex-shrink: 0;
+}
+
+.footer-brand-name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-900);
+}
+
+.footer-company-bold {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.footer-company-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--ink-600);
+  max-width: 340px;
+}
+
+.footer-col-title {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding-bottom: 6px;
+  border-bottom: 2.5px solid var(--ink-900);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-900);
+  letter-spacing: -0.01em;
+}
+
+.footer-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-nav-list a {
+  font-size: 14.5px;
+  color: var(--ink-700);
+  transition: color 0.15s ease;
+}
+
+.footer-nav-list a:hover {
+  color: var(--brand-red);
+}
+
+.footer-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink-700);
+  line-height: 1.55;
+}
+
+.footer-contact-row svg {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-900);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.footer-contact-row a:hover {
+  color: var(--brand-blue);
+  text-decoration: underline;
+}
+
+.footer-map-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-blue);
+  border-bottom: 1px solid var(--brand-blue);
+}
+
+.footer-bottom {
+  border-top: 1.5px solid var(--ink-900);
+  padding: 18px 0 22px;
+  font-size: 13px;
+  color: var(--ink-600);
+}
+
+/* ==========================================================================
+   Lightbox Modal, Animasi Scroll & Tombol WhatsApp Mengambang Bulat (Tunggal)
+   ========================================================================== */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 250;
-  background: rgba(5, 11, 22, 0.9);
+  background: rgba(20, 28, 43, 0.9);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1524,11 +1228,9 @@ button:focus-visible {
   position: relative;
   width: 100%;
   max-width: 920px;
-  background: var(--bg-dark-card);
-  border: 1px solid var(--line-dark-strong);
-  border-radius: var(--radius-lg);
+  background: var(--surface);
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   transform: scale(0.96);
   transition: transform 0.22s ease;
 }
@@ -1545,11 +1247,10 @@ button:focus-visible {
   width: 38px;
   height: 38px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(7, 16, 32, 0.82);
-  color: var(--white);
+  border: none;
+  background: rgba(20, 28, 43, 0.85);
+  color: var(--surface);
   font-size: 20px;
-  line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -1558,121 +1259,217 @@ button:focus-visible {
 
 .lightbox-close:hover {
   background: var(--brand-red);
-  border-color: var(--brand-red);
 }
 
 .lightbox-img {
   width: 100%;
   max-height: 70vh;
   object-fit: contain;
-  background: var(--bg-dark);
+  background: var(--ink-900);
 }
 
 .lightbox-caption {
   padding: 16px 20px;
-  border-top: 1px solid var(--line-dark);
+  border-top: 1px solid var(--rule);
 }
 
 .lightbox-title {
   margin: 0 0 4px;
   font-size: 16px;
   font-weight: 800;
-  color: var(--white);
+  color: var(--ink-900);
 }
 
 .lightbox-desc {
   margin: 0;
   font-size: 13.5px;
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-600);
 }
 
-/* Tombol Aksi Legalitas (Unduh PDF + Validasi QR) */
-.legal-actions {
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--ink-900);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* Scroll-Reveal Halus */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Tombol Mengambang: WhatsApp Bulat Hijau (Persis Referensi) + Back-to-Top */
+.fab-wa-left {
+  position: fixed;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 95;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  background: var(--brand-wa);
+  color: var(--surface);
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
   align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px -6px rgba(37, 211, 102, 0.55);
+  transition: transform 0.2s ease, background-color 0.16s ease;
 }
 
-/* FAQ Accordion Section */
-.section-dark-alt {
-  background: #0F1D36;
-  color: var(--ink-on-dark);
-  border-top: 1px solid var(--line-dark);
+.fab-wa-left:hover {
+  background: var(--brand-wa-hover);
+  transform: translateY(-3px) scale(1.04);
 }
 
-.faq-list {
+.fab-top-right {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 95;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-900);
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 860px;
-}
-
-.faq-item {
-  background: var(--bg-dark-card);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  transition: border-color 0.2s ease;
-}
-
-.faq-item[open] {
-  border-color: rgba(56, 189, 248, 0.45);
-}
-
-.faq-q {
-  list-style: none;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  padding: 18px 22px;
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.16s ease;
 }
 
-.faq-q::-webkit-details-marker {
-  display: none;
+.fab-top-right.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
-.faq-q::after {
-  content: "+";
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--brand-sky);
-  flex-shrink: 0;
-  transition: transform 0.2s ease;
+.fab-top-right:hover {
+  background: var(--ink-900);
+  color: var(--surface);
 }
 
-.faq-item[open] .faq-q::after {
-  content: "−";
-  color: var(--brand-red);
-}
-
-.faq-a {
-  padding: 0 22px 18px;
-  font-size: 14px;
-  color: #CBD5E1;
-  line-height: 1.65;
-}
-
-/* Kop Resmi Khusus Cetak / Simpan PDF */
+/* Kop Resmi Khusus Cetak PDF */
 .print-letterhead {
   display: none;
 }
 
+/* ==========================================================================
+   Responsif Multi-Form-Factor
+   ========================================================================== */
 @media (max-width: 1080px) {
+  .bento-card--tall {
+    grid-column: span 12;
+    grid-row: span 1;
+    min-height: 320px;
+  }
+
+  .bento-card--wide,
+  .bento-card--half {
+    grid-column: span 6;
+  }
+
+  .steps-grid,
+  .legal-grid,
   .materials-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
-  .materials-grid {
+@media (max-width: 900px) {
+  .hero-grid,
+  .editorial-3col,
+  .footer-main {
     grid-template-columns: 1fr;
+  }
+
+  .editorial-col {
+    padding: 22px 0;
+  }
+
+  .editorial-col + .editorial-col {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 680px) {
+  .bento-card--wide,
+  .bento-card--half,
+  .portfolio-grid,
+  .steps-grid,
+  .legal-grid,
+  .materials-grid {
+    grid-column: span 12;
+    grid-template-columns: 1fr;
+  }
+
+  .bento-services {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bento-card,
+  .bento-card--tall {
+    min-height: 240px;
+  }
+
+  .hero-actions .btn,
+  .legal-actions .btn {
+    width: 100%;
+  }
+
+  .fab-wa-left {
+    width: 52px;
+    height: 52px;
   }
 }
 
@@ -1683,35 +1480,35 @@ button:focus-visible {
     gap: 16px;
     padding: 0 0 16px;
     margin-bottom: 18px;
-    border-bottom: 2px solid #0B1528;
+    border-bottom: 2px solid #141C2B;
   }
 
   .print-letterhead img {
-    width: 56px;
-    height: 56px;
+    width: 54px;
+    height: 54px;
     object-fit: contain;
   }
 
   .print-letterhead-title {
     font-size: 18px;
     font-weight: 800;
-    color: #0B1528;
   }
 
   .print-letterhead-sub {
     font-size: 12px;
-    color: #475569;
+    color: #525E70;
   }
 
   .skip-link,
   .navbar,
   .mobile-menu,
-  .fab-stack,
+  .fab-wa-left,
+  .fab-top-right,
   .filter-bar,
-  .hero-cta,
-  .cta-panel-actions,
+  .hero-actions,
   .verify-footnote,
   .lightbox,
+  .bento-zoom-hint,
   .card-media::after {
     display: none !important;
   }
@@ -1719,55 +1516,13 @@ button:focus-visible {
   body {
     padding-top: 0;
     background: #FFFFFF;
-    color: #0F172A;
   }
 
   .section,
-  .section-dark,
-  .section-dark-alt,
-  .section-steel,
+  .section-alt,
   .hero {
-    padding: 16px 0;
+    padding: 18px 0;
     background: #FFFFFF;
-    color: #0F172A;
-    background-image: none;
-    border: none;
-  }
-
-  .hero-bg-wrap,
-  .hero-overlay {
-    display: none;
-  }
-
-  .hero-title,
-  .section-dark .section-title,
-  .section-dark-alt .section-title,
-  .pillar-card h3,
-  .step-card h3,
-  .legal-title,
-  .materials-head h3,
-  .faq-q {
-    color: #0F172A;
-  }
-
-  .pillar-card,
-  .step-card,
-  .legal-card,
-  .materials-box,
-  .material-group,
-  .faq-item {
-    background: #FFFFFF;
-    border-color: #CBD5E1;
-    box-shadow: none;
-    break-inside: avoid;
-  }
-
-  .pillar-card p,
-  .step-card p,
-  .legal-desc,
-  .material-group-list,
-  .faq-a {
-    color: #334155;
   }
 
   .reveal {
