@@ -1,12 +1,12 @@
 # Company Profile — CV. Tri Hasta Tunggalindo
 
-Website Company Profile resmi **CV. Tri Hasta Tunggalindo** (Kontraktor MEP, Perdagangan Umum, Instalatir Listrik & Automation) yang terhubung dua arah dengan Portal Verifikasi QR MeggerReport Pro.
+Website Company Profile resmi **CV. Tri Hasta Tunggalindo** (Kontraktor MEP, Perdagangan Umum, Instalatir Listrik & Automation) dengan rute `/verify` terhubung transparan ke Portal Verifikasi QR MeggerReport Pro via Vercel Rewrites.
 
-## Arsitektur Ekosistem (3 Repo Terpisah)
+## Arsitektur Ekosistem (3 Repo Terpisah, 1 Domain Publik)
 - **Aplikasi Desktop**: `anggasastra/megger-report-pro`
-- **Portal Verifikasi QR**: `anggasastra/tht-verify-portal` → `https://megger-report-pro-verify-portal.vercel.app/`
 - **Company Profile (Repo ini)**: `anggasastra/tht-company-profile` → `https://trihastatunggalindo.vercel.app/`
+- **Portal Verifikasi QR**: `anggasastra/tht-verify-portal` → `https://tht-verify-portal.vercel.app/` (diakses publik melalui rute `/verify` pada domain Company Profile)
 
-## Cara Deploy ke Vercel
-1. Hubungkan proyek Vercel ke repositori **`anggasastra/tht-company-profile`** (branch `main`).
-2. Biarkan **Root Directory** kosong, **Framework Preset** = `Other`, dan **Build Command** kosong.
+## Kompatibilitas QR Lama
+- Parameter `?id=...`, `?z=...`, `?d=...`, dan `#id=...` di root otomatis dialihkan ke `/verify`.
+- `vercel.json` meneruskan `/verify` ke `https://tht-verify-portal.vercel.app/`.

@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/verify",
+      "destination": "https://tht-verify-portal.vercel.app/"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
